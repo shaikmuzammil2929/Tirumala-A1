@@ -915,7 +915,7 @@ export const INITIAL_BANNERS: BannerSlide[] = [
     subtitle: "Sacred Mandaps, Floral Decor, Catering & Complete Planning",
     ctaText: "Book Your Wedding →",
     ctaLink: "/shop",
-    image: "/images/hero-mandap.jpg",
+    image: "/images/hero-slide-2.png",
     active: true,
   },
   {
@@ -924,7 +924,7 @@ export const INITIAL_BANNERS: BannerSlide[] = [
     subtitle: "Save up to ₹25,000 on Grand & Premium Wedding Combos",
     ctaText: "Explore Packages →",
     ctaLink: "/shop?category=packages",
-    image: "/images/premium-package.jpg",
+    image: "/images/hero-slide-3.png",
     active: true,
   },
   {
@@ -933,7 +933,7 @@ export const INITIAL_BANNERS: BannerSlide[] = [
     subtitle: "Pick your mandap, catering, rooms & purohit in one quote",
     ctaText: "Get Custom Quote →",
     ctaLink: "/custom-package",
-    image: "/images/royal-package.jpg",
+    image: "/images/hero-slide-1.png",
     active: true,
   },
 ];

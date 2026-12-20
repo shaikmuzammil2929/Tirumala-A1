@@ -40,54 +40,50 @@ export default function HomePage() {
     <div className="space-y-5 pb-6">
       {/* 1. Promotional Sliding Hero Banner */}
       {currentBanner && (
-        <section className="relative overflow-hidden bg-[#fff5eb] border-b border-[#ebd9c5]">
-          <div className="relative mx-auto grid grid-cols-1 md:grid-cols-12 items-center min-h-[210px] md:min-h-[280px]">
-            <div className="relative z-10 col-span-7 md:col-span-6 p-4 md:p-8">
-              <div className="inline-flex items-center gap-1 rounded-full bg-[#fcebef] px-2.5 py-0.5 text-[10px] font-bold text-[#800b25] border border-[#f5cfd8] mb-1.5 shadow-xs">
-                <Sparkles className="h-3 w-3" /> Tirumala Sacred Weddings
-              </div>
-              <h1 className="font-serif-display text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-[#800b25] drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]">
-                {currentBanner.title.split(" ").slice(0, 2).join(" ")}{" "}
-                <span className="block text-[#b47b16]">
-                  {currentBanner.title.split(" ").slice(2, 4).join(" ")}
-                </span>
-                <span className="block text-base sm:text-xl text-[#3b131a] font-bold mt-0.5">
-                  {currentBanner.title.split(" ").slice(4).join(" ")}
-                </span>
-              </h1>
-              <p className="mt-1.5 hidden sm:block text-xs md:text-sm text-neutral-700 font-medium max-w-md drop-shadow-[0_1px_4px_rgba(255,255,255,0.95)]">
-                {currentBanner.subtitle}
-              </p>
-              <Link
-                href={currentBanner.ctaLink}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-full maroon-gradient px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-md hover:opacity-95 transition"
-              >
-                {currentBanner.ctaText}
-              </Link>
+        <section className="relative overflow-hidden border-b border-[#ebd9c5] min-h-[210px] sm:min-h-[260px] md:min-h-[320px] flex items-center">
+          <img
+            src={currentBanner.image}
+            alt={currentBanner.title}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
 
-              <div className="mt-3 flex items-center gap-1.5">
-                {activeBanners.map((b, idx) => (
-                  <button
-                    key={b.id}
-                    type="button"
-                    aria-label={`Slide ${idx + 1}`}
-                    onClick={() => setActiveSlide(idx)}
-                    className={`h-2 rounded-full transition-all ${
-                      idx === activeSlide
-                        ? "w-5 bg-[#800b25]"
-                        : "w-2 bg-[#800b25]/30"
-                    }`}
-                  />
-                ))}
-              </div>
+          <div className="relative z-10 w-full max-w-2xl p-4 sm:p-7 md:p-10">
+            <div className="inline-flex items-center gap-1 rounded-full bg-[#800b25]/90 px-2.5 py-0.5 text-[10px] font-bold text-amber-200 border border-amber-300/40 mb-1.5 shadow-sm">
+              <Sparkles className="h-3 w-3" /> Tirumala Sacred Weddings
             </div>
+            <h1 className="font-serif-display text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              {currentBanner.title.split(" ").slice(0, 2).join(" ")}{" "}
+              <span className="block text-amber-300">
+                {currentBanner.title.split(" ").slice(2, 4).join(" ")}
+              </span>
+              <span className="block text-base sm:text-xl text-white font-bold mt-0.5">
+                {currentBanner.title.split(" ").slice(4).join(" ")}
+              </span>
+            </h1>
+            <p className="mt-1.5 hidden sm:block text-xs md:text-sm text-amber-50 font-medium max-w-md drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+              {currentBanner.subtitle}
+            </p>
+            <Link
+              href={currentBanner.ctaLink}
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full maroon-gradient px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-lg border border-amber-300/50 hover:opacity-95 transition"
+            >
+              {currentBanner.ctaText}
+            </Link>
 
-            <div className="absolute inset-y-0 right-0 w-[62%] md:static md:w-full md:col-span-6 h-full">
-              <img
-                src={currentBanner.image}
-                alt={currentBanner.title}
-                className="h-full w-full object-cover object-center brightness-105 saturate-110"
-              />
+            <div className="mt-3 flex items-center gap-1.5">
+              {activeBanners.map((b, idx) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  aria-label={`Slide ${idx + 1}`}
+                  onClick={() => setActiveSlide(idx)}
+                  className={`h-2 rounded-full transition-all shadow-sm ${
+                    idx === activeSlide
+                      ? "w-5 bg-amber-300"
+                      : "w-2 bg-white/60"
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </section>
