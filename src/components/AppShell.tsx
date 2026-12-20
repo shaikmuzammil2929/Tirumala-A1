@@ -12,7 +12,6 @@ import {
   MessageCircle,
   Phone,
   Search,
-  ShieldCheck,
   ShoppingBag,
   ShoppingCart,
   Smartphone,
@@ -277,22 +276,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             onClick={() => setDrawerOpen(false)}
           />
           <aside className="relative z-10 flex h-full w-72 flex-col bg-[#fffaf3] shadow-2xl border-r border-[#ebd9c5]">
-            <div className="maroon-gradient flex items-center justify-between p-4 text-white">
-              <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-between border-b border-[#ebd9c5] bg-white p-3.5">
+              <Link href="/" onClick={() => setDrawerOpen(false)} className="flex-1 pr-2">
                 <img
-                  src="/images/temple-logo.jpg"
-                  alt="Logo"
-                  className="h-10 w-10 rounded-lg bg-white p-0.5 object-contain"
+                  src="/images/brand-logo.jpg"
+                  alt="Tirumala A1 Wedding Planner Tirumala"
+                  className="h-12 w-auto object-contain"
                 />
-                <div>
-                  <div className="font-serif-display text-base font-bold">Tirumala A1</div>
-                  <div className="text-[10px] text-amber-200 tracking-wider">WEDDING PLANNER</div>
-                </div>
-              </div>
+              </Link>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-full p-1 hover:bg-white/15"
+                className="rounded-full p-1.5 text-[#800b25] hover:bg-[#fcebef]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -313,7 +308,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   label: `My Account${unreadCount ? ` (${unreadCount} alerts)` : ""}`,
                   icon: User,
                 },
-                { href: "/admin", label: "Admin Control Panel", icon: ShieldCheck },
               ].map((link) => {
                 const Icon = link.icon;
                 return (
