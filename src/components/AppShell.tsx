@@ -113,23 +113,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Center Brand Logo */}
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center justify-center">
             <img
-              src="/images/temple-logo.jpg"
-              alt="Tirumala Temple Gopuram"
-              className="h-10 w-10 rounded-lg object-contain"
+              src="/images/brand-logo.jpg"
+              alt="Tirumala A1 Wedding Planner Tirumala"
+              className="h-11 sm:h-12 w-auto object-contain"
             />
-            <div className="text-center leading-tight">
-              <div className="font-serif-display text-lg md:text-xl font-extrabold tracking-tight text-[#800b25]">
-                Tirumala A1
-              </div>
-              <div className="text-[9px] font-extrabold tracking-[0.18em] text-[#3b131a]">
-                WEDDING PLANNER
-              </div>
-              <div className="text-[8px] font-semibold tracking-[0.25em] text-[#b47b16]">
-                — TIRUMALA —
-              </div>
-            </div>
           </Link>
 
           {/* Right Action Icons */}
