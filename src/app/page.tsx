@@ -40,27 +40,27 @@ export default function HomePage() {
     <div className="space-y-5 pb-6">
       {/* 1. Promotional Sliding Hero Banner */}
       {currentBanner && (
-        <section className="relative overflow-hidden bg-white border-b border-[#ebd9c5]">
-          <div className="mx-auto grid grid-cols-12 items-stretch min-h-[200px] sm:min-h-[240px] md:min-h-[290px]">
-            <div className="col-span-6 md:col-span-5 flex flex-col justify-center p-3.5 sm:p-6 md:p-8 bg-white">
-              <div className="inline-flex w-fit items-center gap-1 rounded-full bg-[#fcebef] px-2.5 py-0.5 text-[10px] font-bold text-[#800b25] border border-[#f5cfd8] mb-1.5">
+        <section className="relative overflow-hidden bg-[#fff5eb] border-b border-[#ebd9c5]">
+          <div className="relative mx-auto grid grid-cols-1 md:grid-cols-12 items-center min-h-[210px] md:min-h-[280px]">
+            <div className="relative z-10 col-span-7 md:col-span-6 p-4 md:p-8">
+              <div className="inline-flex items-center gap-1 rounded-full bg-[#fcebef] px-2.5 py-0.5 text-[10px] font-bold text-[#800b25] border border-[#f5cfd8] mb-1.5 shadow-xs">
                 <Sparkles className="h-3 w-3" /> Tirumala Sacred Weddings
               </div>
-              <h1 className="font-serif-display text-xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-[#800b25]">
+              <h1 className="font-serif-display text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-[#800b25] drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]">
                 {currentBanner.title.split(" ").slice(0, 2).join(" ")}{" "}
-                <span className="block text-[#c88a12]">
+                <span className="block text-[#b47b16]">
                   {currentBanner.title.split(" ").slice(2, 4).join(" ")}
                 </span>
-                <span className="block text-sm sm:text-xl text-[#3b131a] font-bold mt-0.5">
+                <span className="block text-base sm:text-xl text-[#3b131a] font-bold mt-0.5">
                   {currentBanner.title.split(" ").slice(4).join(" ")}
                 </span>
               </h1>
-              <p className="mt-1.5 hidden sm:block text-xs md:text-sm text-neutral-600 max-w-md">
+              <p className="mt-1.5 hidden sm:block text-xs md:text-sm text-neutral-700 font-medium max-w-md drop-shadow-[0_1px_4px_rgba(255,255,255,0.95)]">
                 {currentBanner.subtitle}
               </p>
               <Link
                 href={currentBanner.ctaLink}
-                className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full maroon-gradient px-3.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-sm font-bold text-white shadow-md hover:opacity-95 transition"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full maroon-gradient px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-md hover:opacity-95 transition"
               >
                 {currentBanner.ctaText}
               </Link>
@@ -82,7 +82,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-span-6 md:col-span-7 overflow-hidden">
+            <div className="absolute inset-y-0 right-0 w-[62%] md:static md:w-full md:col-span-6 h-full">
               <img
                 src={currentBanner.image}
                 alt={currentBanner.title}
