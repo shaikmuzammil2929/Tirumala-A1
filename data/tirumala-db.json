@@ -1,0 +1,1395 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "slug": "decorations",
+      "name": "Wedding Decorations",
+      "shortName": "Decorations",
+      "description": "Floral, traditional, premium and modern stage & venue decorations",
+      "features": "Floral, traditional, premium and modern decorations",
+      "image": "/images/hero-mandap.jpg",
+      "iconName": "Flower2",
+      "active": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "cat-2",
+      "slug": "mandap-designs",
+      "name": "Mandap Designs",
+      "shortName": "Mandap Designs",
+      "description": "Temple-style, traditional and customised sacred mandaps",
+      "features": "Temple-style, traditional and customised mandaps",
+      "image": "/images/mandap-chair.jpg",
+      "iconName": "Crown",
+      "active": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "cat-3",
+      "slug": "accommodation",
+      "name": "Accommodation",
+      "shortName": "Accommodation",
+      "description": "Clean guest rooms, VIP suites, and family cottages near Tirumala",
+      "features": "Guest rooms, room types and facilities",
+      "image": "/images/accommodation-room.jpg",
+      "iconName": "BedDouble",
+      "active": true,
+      "displayOrder": 3
+    },
+    {
+      "id": "cat-4",
+      "slug": "transport",
+      "name": "Transport",
+      "shortName": "Transport",
+      "description": "Decorated bridal cars, luxury sedans, and guest buses",
+      "features": "Wedding cars and guest transportation",
+      "image": "/images/wedding-car.jpg",
+      "iconName": "Car",
+      "active": true,
+      "displayOrder": 4
+    },
+    {
+      "id": "cat-5",
+      "slug": "catering",
+      "name": "Catering",
+      "shortName": "Catering",
+      "description": "Authentic Telugu wedding feasts, banana leaf meals & buffet counters",
+      "features": "Telugu food menus and catering packages",
+      "image": "/images/catering-buffet.jpg",
+      "iconName": "UtensilsCrossed",
+      "active": true,
+      "displayOrder": 5
+    },
+    {
+      "id": "cat-6",
+      "slug": "photography",
+      "name": "Photography",
+      "shortName": "Photography",
+      "description": "Candid photography, 4K drone videography, and traditional albums",
+      "features": "Photography and videography packages",
+      "image": "/images/camera-photo.jpg",
+      "iconName": "Camera",
+      "active": true,
+      "displayOrder": 6
+    },
+    {
+      "id": "cat-7",
+      "slug": "pooja-items",
+      "name": "Pooja Items",
+      "shortName": "Pooja Items",
+      "description": "Complete Vedic ritual materials, brass lamps, and pooja kits",
+      "features": "Wedding ritual materials and pooja kits",
+      "image": "/images/pooja-lamp.jpg",
+      "iconName": "Flame",
+      "active": true,
+      "displayOrder": 7
+    },
+    {
+      "id": "cat-8",
+      "slug": "packages",
+      "name": "Wedding Packages",
+      "shortName": "Packages",
+      "description": "All-in-one curated Tirumala wedding combinations",
+      "features": "Complete wedding service combinations",
+      "image": "/images/premium-package.jpg",
+      "iconName": "Gift",
+      "active": true,
+      "displayOrder": 8
+    },
+    {
+      "id": "cat-9",
+      "slug": "marriage-halls",
+      "name": "Marriage Halls",
+      "shortName": "Marriage Halls",
+      "description": "AC Kalyana Mandapams & temple-view wedding halls in Tirupati & Tirumala",
+      "features": "Hall images, facilities and pricing",
+      "image": "/images/royal-package.jpg",
+      "iconName": "Building2",
+      "active": true,
+      "displayOrder": 9
+    },
+    {
+      "id": "cat-10",
+      "slug": "purohit-services",
+      "name": "Purohit Services",
+      "shortName": "Purohit Services",
+      "description": "Experienced Vedic pandits for Muhurtham, Homam, and Kalyanam",
+      "features": "Traditional wedding ceremony services",
+      "image": "/images/pooja-lamp.jpg",
+      "iconName": "Sparkles",
+      "active": true,
+      "displayOrder": 10
+    },
+    {
+      "id": "cat-11",
+      "slug": "nadaswaram",
+      "name": "Nadaswaram",
+      "shortName": "Nadaswaram",
+      "description": "Auspicious live Nadaswaram & Thavil ensemble for temple weddings",
+      "features": "Traditional wedding music services",
+      "image": "/images/hero-mandap.jpg",
+      "iconName": "Music",
+      "active": true,
+      "displayOrder": 11
+    },
+    {
+      "id": "cat-12",
+      "slug": "flower-decorations",
+      "name": "Flower Decorations",
+      "shortName": "Flower Decor",
+      "description": "Fresh Tirupati jasmine, lotus garlands, and bridal hair florals",
+      "features": "Garlands, bridal flowers and floral arrangements",
+      "image": "/images/hero-mandap.jpg",
+      "iconName": "Flower",
+      "active": true,
+      "displayOrder": 12
+    }
+  ],
+  "items": [
+    {
+      "id": "pkg-traditional",
+      "code": "TMA-PKG-001",
+      "name": "Traditional Wedding Package",
+      "categorySlug": "packages",
+      "type": "package",
+      "theme": "Traditional",
+      "badge": "Popular",
+      "highlightTag": "Most Booked Package",
+      "originalPrice": 55000,
+      "price": 45000,
+      "rating": 4.9,
+      "reviewCount": 128,
+      "description": "Our signature Tirumala Traditional Wedding Package crafted with sacred floral mandapam, marigold & rose arches, classic stage seating, authentic Telugu feast coordination, and seamless ceremony management.",
+      "images": [
+        "/images/hero-mandap.jpg",
+        "/images/premium-package.jpg",
+        "/images/catering-buffet.jpg",
+        "/images/wedding-car.jpg",
+        "/images/pooja-lamp.jpg",
+        "/images/royal-package.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Sofa",
+          "label": "Wedding Stage Decorations"
+        },
+        {
+          "icon": "Columns3",
+          "label": "Mandap Setup"
+        },
+        {
+          "icon": "Flower2",
+          "label": "Floral Decorations"
+        },
+        {
+          "icon": "Armchair",
+          "label": "Seating Arrangement"
+        },
+        {
+          "icon": "Lightbulb",
+          "label": "Lighting & Sound"
+        },
+        {
+          "icon": "UtensilsCrossed",
+          "label": "Catering (Veg & Non-Veg)"
+        },
+        {
+          "icon": "Car",
+          "label": "Transport (Car / Van)"
+        },
+        {
+          "icon": "ClipboardCheck",
+          "label": "Event Coordination"
+        }
+      ],
+      "colors": [
+        "Maroon & Gold",
+        "Ivory & Rose",
+        "Temple Saffron & Red"
+      ],
+      "customizations": [
+        "Custom Name Board",
+        "Fresh Jasmine Curtains",
+        "VIP Sofa Upgrade"
+      ],
+      "addOns": [
+        {
+          "id": "addon-1",
+          "name": "Bridal Room Setup",
+          "price": 5000,
+          "image": "/images/accommodation-room.jpg"
+        },
+        {
+          "id": "addon-2",
+          "name": "Photography & Videography",
+          "price": 15000,
+          "image": "/images/camera-photo.jpg"
+        },
+        {
+          "id": "addon-3",
+          "name": "Live Music / Nadaswaram",
+          "price": 7500,
+          "image": "/images/pooja-lamp.jpg"
+        },
+        {
+          "id": "addon-4",
+          "name": "Luxury Car Decoration",
+          "price": 3000,
+          "image": "/images/wedding-car.jpg"
+        },
+        {
+          "id": "addon-5",
+          "name": "Guest Welcome Arrangement",
+          "price": 2500,
+          "image": "/images/catering-buffet.jpg"
+        }
+      ],
+      "featured": true,
+      "popular": true,
+      "latest": false,
+      "active": true
+    },
+    {
+      "id": "pkg-premium",
+      "code": "TMA-PKG-002",
+      "name": "Premium Wedding Package",
+      "categorySlug": "packages",
+      "type": "package",
+      "theme": "Royal",
+      "badge": "Best Value",
+      "highlightTag": "Complete Temple Luxury",
+      "originalPrice": 95000,
+      "price": 75000,
+      "rating": 4.8,
+      "reviewCount": 96,
+      "description": "Elevated wedding experience with golden carved pillars, lush rose & orchid mandapam, 150-guest traditional Telugu banana-leaf catering, bridal car decor, and dedicated wedding coordinator.",
+      "images": [
+        "/images/premium-package.jpg",
+        "/images/hero-mandap.jpg",
+        "/images/catering-buffet.jpg",
+        "/images/accommodation-room.jpg",
+        "/images/wedding-car.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Sofa",
+          "label": "Royal Mandap Stage"
+        },
+        {
+          "icon": "Columns3",
+          "label": "Carved Golden Pillars"
+        },
+        {
+          "icon": "Flower2",
+          "label": "Exotic Rose & Orchid Decor"
+        },
+        {
+          "icon": "UtensilsCrossed",
+          "label": "150 Guests Telugu Feast"
+        },
+        {
+          "icon": "Car",
+          "label": "Decorated Bridal Sedan"
+        },
+        {
+          "icon": "Camera",
+          "label": "Candid Photo Coverage"
+        },
+        {
+          "icon": "Flame",
+          "label": "Complete Pooja Kit"
+        },
+        {
+          "icon": "ClipboardCheck",
+          "label": "Dedicated Planner"
+        }
+      ],
+      "colors": [
+        "Royal Crimson & Gold",
+        "Emerald & Ivory",
+        "Blush Pink & Champagne"
+      ],
+      "customizations": [
+        "LED Backdrop Wall",
+        "Brass Lamp Aisle",
+        "Custom Welcome Arch"
+      ],
+      "addOns": [
+        {
+          "id": "addon-1",
+          "name": "Bridal Room Setup",
+          "price": 5000,
+          "image": "/images/accommodation-room.jpg"
+        },
+        {
+          "id": "addon-2",
+          "name": "Photography & Videography",
+          "price": 15000,
+          "image": "/images/camera-photo.jpg"
+        },
+        {
+          "id": "addon-3",
+          "name": "Live Music / Nadaswaram",
+          "price": 7500,
+          "image": "/images/pooja-lamp.jpg"
+        },
+        {
+          "id": "addon-4",
+          "name": "Luxury Car Decoration",
+          "price": 3000,
+          "image": "/images/wedding-car.jpg"
+        },
+        {
+          "id": "addon-5",
+          "name": "Guest Welcome Arrangement",
+          "price": 2500,
+          "image": "/images/catering-buffet.jpg"
+        }
+      ],
+      "featured": true,
+      "popular": true,
+      "latest": true,
+      "active": true
+    },
+    {
+      "id": "pkg-grand",
+      "code": "TMA-PKG-003",
+      "name": "Grand Wedding Package",
+      "categorySlug": "packages",
+      "type": "package",
+      "theme": "Temple",
+      "badge": "Recommended",
+      "highlightTag": "Grand Celebration",
+      "originalPrice": 150000,
+      "price": 125000,
+      "rating": 4.9,
+      "reviewCount": 74,
+      "description": "Designed for grand Tirumala & Tirupati weddings featuring a multi-tier temple gopuram backdrop, 300-guest catering, live Nadaswaram, guest accommodation coordination, and full photo + 4K video.",
+      "images": [
+        "/images/royal-package.jpg",
+        "/images/hero-mandap.jpg",
+        "/images/premium-package.jpg",
+        "/images/catering-buffet.jpg",
+        "/images/camera-photo.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Sofa",
+          "label": "Grand Gopuram Stage"
+        },
+        {
+          "icon": "Columns3",
+          "label": "Temple Mandapam"
+        },
+        {
+          "icon": "Flower2",
+          "label": "Full Venue Floral Theme"
+        },
+        {
+          "icon": "UtensilsCrossed",
+          "label": "300 Guests Grand Feast"
+        },
+        {
+          "icon": "BedDouble",
+          "label": "5 Guest AC Rooms"
+        },
+        {
+          "icon": "Camera",
+          "label": "4K Photo & Drone Video"
+        },
+        {
+          "icon": "Music",
+          "label": "Live Nadaswaram Troupe"
+        },
+        {
+          "icon": "ClipboardCheck",
+          "label": "3-Member Event Team"
+        }
+      ],
+      "colors": [
+        "Ivory, Gold & Forest",
+        "Tirumala Maroon & Gold",
+        "Peach & Pearl"
+      ],
+      "customizations": [
+        "Chandelier Canopy",
+        "Live Chaat Counters",
+        "VIP Valet & Fleet"
+      ],
+      "addOns": [
+        {
+          "id": "addon-1",
+          "name": "Bridal Room Setup",
+          "price": 5000,
+          "image": "/images/accommodation-room.jpg"
+        },
+        {
+          "id": "addon-2",
+          "name": "Photography & Videography",
+          "price": 15000,
+          "image": "/images/camera-photo.jpg"
+        },
+        {
+          "id": "addon-3",
+          "name": "Live Music / Nadaswaram",
+          "price": 7500,
+          "image": "/images/pooja-lamp.jpg"
+        },
+        {
+          "id": "addon-4",
+          "name": "Luxury Car Decoration",
+          "price": 3000,
+          "image": "/images/wedding-car.jpg"
+        },
+        {
+          "id": "addon-5",
+          "name": "Guest Welcome Arrangement",
+          "price": 2500,
+          "image": "/images/catering-buffet.jpg"
+        }
+      ],
+      "featured": true,
+      "popular": true,
+      "latest": false,
+      "active": true
+    },
+    {
+      "id": "pkg-royal",
+      "code": "TMA-PKG-004",
+      "name": "Royal Wedding Package",
+      "categorySlug": "packages",
+      "type": "package",
+      "theme": "Royal",
+      "badge": "Customizable",
+      "highlightTag": "Bespoke Heritage",
+      "originalPrice": 200000,
+      "price": 175000,
+      "rating": 4.8,
+      "reviewCount": 61,
+      "description": "Our flagship all-inclusive royal heritage wedding package with bespoke floral architecture, Kalyana Mandapam booking support, 500-guest catering, luxury fleet, and end-to-end hospitality.",
+      "images": [
+        "/images/royal-package.jpg",
+        "/images/premium-package.jpg",
+        "/images/hero-mandap.jpg",
+        "/images/accommodation-room.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Sofa",
+          "label": "Bespoke Royal Stage"
+        },
+        {
+          "icon": "Columns3",
+          "label": "Heritage Mandapam"
+        },
+        {
+          "icon": "Flower2",
+          "label": "Imported Floral Draping"
+        },
+        {
+          "icon": "UtensilsCrossed",
+          "label": "500 Guests Royal Banquet"
+        },
+        {
+          "icon": "BedDouble",
+          "label": "10 Luxury Guest Rooms"
+        },
+        {
+          "icon": "Car",
+          "label": "Luxury Bridal & Guest Fleet"
+        },
+        {
+          "icon": "Camera",
+          "label": "Cinematic Film & Albums"
+        },
+        {
+          "icon": "ClipboardCheck",
+          "label": "24/7 Hospitality Desk"
+        }
+      ],
+      "colors": [
+        "Royal Gold & Ivory",
+        "Deep Maroon & Antique Gold"
+      ],
+      "customizations": [
+        "Custom Palace Facade",
+        "Sangeet & Mehendi Decor",
+        "Temple Darshan Assist"
+      ],
+      "addOns": [
+        {
+          "id": "addon-1",
+          "name": "Bridal Room Setup",
+          "price": 5000,
+          "image": "/images/accommodation-room.jpg"
+        },
+        {
+          "id": "addon-2",
+          "name": "Photography & Videography",
+          "price": 15000,
+          "image": "/images/camera-photo.jpg"
+        },
+        {
+          "id": "addon-3",
+          "name": "Live Music / Nadaswaram",
+          "price": 7500,
+          "image": "/images/pooja-lamp.jpg"
+        },
+        {
+          "id": "addon-4",
+          "name": "Luxury Car Decoration",
+          "price": 3000,
+          "image": "/images/wedding-car.jpg"
+        },
+        {
+          "id": "addon-5",
+          "name": "Guest Welcome Arrangement",
+          "price": 2500,
+          "image": "/images/catering-buffet.jpg"
+        }
+      ],
+      "featured": false,
+      "popular": true,
+      "latest": true,
+      "active": true
+    },
+    {
+      "id": "dec-floral-arch",
+      "code": "TMA-DEC-101",
+      "name": "Tirumala Floral Mandap Decor",
+      "categorySlug": "decorations",
+      "type": "decoration",
+      "theme": "Floral",
+      "badge": "Popular",
+      "originalPrice": 32000,
+      "price": 24500,
+      "rating": 4.9,
+      "reviewCount": 84,
+      "description": "Fresh rose, marigold, and jasmine floral arch with ivory silk draping, brass lamps, and royal couple seating.",
+      "images": [
+        "/images/hero-mandap.jpg",
+        "/images/premium-package.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Flower2",
+          "label": "Fresh Rose & Marigold Arch"
+        },
+        {
+          "icon": "Sofa",
+          "label": "Royal Cream Couple Sofa"
+        },
+        {
+          "icon": "Lightbulb",
+          "label": "Warm Stage Spotlights"
+        },
+        {
+          "icon": "Flame",
+          "label": "Twin Brass Kuthu Vilakku"
+        }
+      ],
+      "colors": [
+        "Pink, Red & Ivory",
+        "Yellow & Orange Marigold",
+        "White Jasmine & Gold"
+      ],
+      "customizations": [
+        "Couple Monogram",
+        "Extra Side Floral Pillars"
+      ],
+      "addOns": [
+        {
+          "id": "addon-1",
+          "name": "Bridal Room Setup",
+          "price": 5000,
+          "image": "/images/accommodation-room.jpg"
+        },
+        {
+          "id": "addon-2",
+          "name": "Photography & Videography",
+          "price": 15000,
+          "image": "/images/camera-photo.jpg"
+        },
+        {
+          "id": "addon-3",
+          "name": "Live Music / Nadaswaram",
+          "price": 7500,
+          "image": "/images/pooja-lamp.jpg"
+        }
+      ],
+      "featured": false,
+      "popular": true,
+      "latest": true,
+      "active": true
+    },
+    {
+      "id": "man-temple-gold",
+      "code": "TMA-MAN-201",
+      "name": "Golden Temple Mandapam",
+      "categorySlug": "mandap-designs",
+      "type": "decoration",
+      "theme": "Temple",
+      "badge": "Best Value",
+      "originalPrice": 42000,
+      "price": 35000,
+      "rating": 4.8,
+      "reviewCount": 52,
+      "description": "Authentic South Indian temple-carved golden pillars with velvet throne chairs and sacred homam setup.",
+      "images": [
+        "/images/mandap-chair.jpg",
+        "/images/premium-package.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Columns3",
+          "label": "4 Carved Golden Pillars"
+        },
+        {
+          "icon": "Armchair",
+          "label": "Royal Velvet Throne Chairs"
+        },
+        {
+          "icon": "Flower2",
+          "label": "Temple Garland Draping"
+        },
+        {
+          "icon": "Flame",
+          "label": "Sacred Homam Kundam"
+        }
+      ],
+      "colors": [
+        "Antique Gold & Maroon",
+        "Temple Brass & Saffron"
+      ],
+      "customizations": [
+        "6-Pillar Expansion",
+        "Banana Tree Entrance"
+      ],
+      "addOns": [
+        {
+          "id": "addon-1",
+          "name": "Bridal Room Setup",
+          "price": 5000,
+          "image": "/images/accommodation-room.jpg"
+        },
+        {
+          "id": "addon-2",
+          "name": "Photography & Videography",
+          "price": 15000,
+          "image": "/images/camera-photo.jpg"
+        },
+        {
+          "id": "addon-3",
+          "name": "Live Music / Nadaswaram",
+          "price": 7500,
+          "image": "/images/pooja-lamp.jpg"
+        }
+      ],
+      "featured": false,
+      "popular": true,
+      "latest": false,
+      "active": true
+    },
+    {
+      "id": "cat-telugu-feast",
+      "code": "TMA-CAT-301",
+      "name": "Authentic Telugu Wedding Catering",
+      "categorySlug": "catering",
+      "type": "service",
+      "theme": "Traditional",
+      "badge": "Popular",
+      "originalPrice": 30000,
+      "price": 25000,
+      "rating": 4.9,
+      "reviewCount": 112,
+      "description": "Pure vegetarian traditional Telugu Kalyana Bhojanam served on fresh banana leaves or golden buffet counters (per 100 guests).",
+      "images": [
+        "/images/catering-buffet.jpg",
+        "/images/hero-mandap.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "UtensilsCrossed",
+          "label": "18-Item Traditional Menu"
+        },
+        {
+          "icon": "ClipboardCheck",
+          "label": "Uniformed Serving Staff"
+        },
+        {
+          "icon": "Sparkles",
+          "label": "Live Sweet & Bobbatlu Counter"
+        },
+        {
+          "icon": "Flame",
+          "label": "Golden Chafing Setup"
+        }
+      ],
+      "colors": [
+        "Banana Leaf Sit-Down",
+        "Golden Buffet Counters"
+      ],
+      "customizations": [
+        "Additional 50 Guests",
+        "Tirupati Laddu Counter"
+      ],
+      "addOns": [
+        {
+          "id": "addon-4",
+          "name": "Luxury Car Decoration",
+          "price": 3000,
+          "image": "/images/wedding-car.jpg"
+        },
+        {
+          "id": "addon-5",
+          "name": "Guest Welcome Arrangement",
+          "price": 2500,
+          "image": "/images/catering-buffet.jpg"
+        }
+      ],
+      "featured": false,
+      "popular": true,
+      "latest": false,
+      "active": true
+    },
+    {
+      "id": "trn-bridal-car",
+      "code": "TMA-TRN-401",
+      "name": "Decorated Bridal Sedan & Fleet",
+      "categorySlug": "transport",
+      "type": "service",
+      "theme": "Modern",
+      "badge": "New",
+      "originalPrice": 10000,
+      "price": 8000,
+      "rating": 4.7,
+      "reviewCount": 43,
+      "description": "Chauffeur-driven white luxury sedan decorated with fresh red & yellow rose garlands for bride & groom arrival.",
+      "images": [
+        "/images/wedding-car.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Car",
+          "label": "AC Luxury White Sedan"
+        },
+        {
+          "icon": "Flower2",
+          "label": "Fresh Rose Bonnet & Roof Decor"
+        },
+        {
+          "icon": "ClipboardCheck",
+          "label": "8 Hours / 80 Km Local"
+        }
+      ],
+      "colors": [
+        "Red & Yellow Roses",
+        "Pink & White Orchids"
+      ],
+      "customizations": [
+        "Guest Innova Add-on",
+        "24-Seat Mini Bus"
+      ],
+      "addOns": [],
+      "featured": false,
+      "popular": false,
+      "latest": true,
+      "active": true
+    },
+    {
+      "id": "acc-guest-suites",
+      "code": "TMA-ACC-501",
+      "name": "Tirumala Guest AC Suites (5 Rooms)",
+      "categorySlug": "accommodation",
+      "type": "service",
+      "theme": "Modern",
+      "originalPrice": 22000,
+      "price": 18000,
+      "rating": 4.8,
+      "reviewCount": 39,
+      "description": "Clean, comfortable AC family rooms and bridal dressing suite near Tirupati/Tirumala bus & temple routes.",
+      "images": [
+        "/images/accommodation-room.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "BedDouble",
+          "label": "5 AC Deluxe Rooms"
+        },
+        {
+          "icon": "Sparkles",
+          "label": "1 Bridal Getting-Ready Suite"
+        },
+        {
+          "icon": "ClipboardCheck",
+          "label": "24-Hour Check-in Support"
+        }
+      ],
+      "colors": [
+        "Standard Deluxe",
+        "VIP Family Suite"
+      ],
+      "customizations": [
+        "Extra Mattress",
+        "Early 5 AM Check-in"
+      ],
+      "addOns": [],
+      "featured": false,
+      "popular": false,
+      "latest": true,
+      "active": true
+    },
+    {
+      "id": "pho-candid-4k",
+      "code": "TMA-PHO-601",
+      "name": "Candid Photography & 4K Film",
+      "categorySlug": "photography",
+      "type": "service",
+      "theme": "Modern",
+      "badge": "Recommended",
+      "originalPrice": 45000,
+      "price": 36000,
+      "rating": 4.9,
+      "reviewCount": 67,
+      "description": "Full-day traditional + candid photography, 4K cinematic wedding film, teaser reel, and 40-sheet luxury Karizma album.",
+      "images": [
+        "/images/camera-photo.jpg",
+        "/images/hero-mandap.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Camera",
+          "label": "2 Candid + Traditional Shooters"
+        },
+        {
+          "icon": "Sparkles",
+          "label": "4K Cinematic Highlight Film"
+        },
+        {
+          "icon": "Gift",
+          "label": "40-Sheet Premium Album"
+        }
+      ],
+      "colors": [
+        "Classic Documentary",
+        "Cinematic Warm Tone"
+      ],
+      "customizations": [
+        "Drone Coverage",
+        "Pre-Wedding Shoot"
+      ],
+      "addOns": [],
+      "featured": false,
+      "popular": true,
+      "latest": true,
+      "active": true
+    },
+    {
+      "id": "poo-vedic-kit",
+      "code": "TMA-POO-701",
+      "name": "Complete Vedic Pooja & Brass Kit",
+      "categorySlug": "pooja-items",
+      "type": "service",
+      "theme": "Temple",
+      "originalPrice": 7500,
+      "price": 5500,
+      "rating": 4.9,
+      "reviewCount": 91,
+      "description": "All-in-one Tirumala wedding samagri kit including brass lamps, kalash, turmeric, kumkum, silk vastram, and homam items.",
+      "images": [
+        "/images/pooja-lamp.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Flame",
+          "label": "Brass Kuthu Vilakku & Kalash"
+        },
+        {
+          "icon": "Sparkles",
+          "label": "42 Sacred Samagri Items"
+        },
+        {
+          "icon": "Flower2",
+          "label": "Mango Leaves & Coconut Set"
+        }
+      ],
+      "colors": [
+        "Complete Telugu Ritual Kit"
+      ],
+      "customizations": [
+        "Additional Homam Samagri"
+      ],
+      "addOns": [],
+      "featured": false,
+      "popular": false,
+      "latest": false,
+      "active": true
+    },
+    {
+      "id": "hall-kalyana-mandap",
+      "code": "TMA-HAL-801",
+      "name": "Sri Venkateswara AC Kalyana Mandapam",
+      "categorySlug": "marriage-halls",
+      "type": "service",
+      "theme": "Temple",
+      "badge": "Best Value",
+      "originalPrice": 85000,
+      "price": 70000,
+      "rating": 4.8,
+      "reviewCount": 47,
+      "description": "400-seat centralized AC wedding hall with separate dining hall, 6 guest rooms, generator backup, and ample parking.",
+      "images": [
+        "/images/royal-package.jpg",
+        "/images/accommodation-room.jpg"
+      ],
+      "includes": [
+        {
+          "icon": "Building2",
+          "label": "400-Seater AC Main Hall"
+        },
+        {
+          "icon": "UtensilsCrossed",
+          "label": "200-Seater Dining Hall"
+        },
+        {
+          "icon": "BedDouble",
+          "label": "6 Attached AC Rooms"
+        }
+      ],
+      "colors": [
+        "Full Day (24 Hours)"
+      ],
+      "customizations": [
+        "Extra Sound & Stage Extension"
+      ],
+      "addOns": [
+        {
+          "id": "addon-1",
+          "name": "Bridal Room Setup",
+          "price": 5000,
+          "image": "/images/accommodation-room.jpg"
+        },
+        {
+          "id": "addon-2",
+          "name": "Photography & Videography",
+          "price": 15000,
+          "image": "/images/camera-photo.jpg"
+        }
+      ],
+      "featured": false,
+      "popular": false,
+      "latest": true,
+      "active": true
+    }
+  ],
+  "bookings": [
+    {
+      "id": "#TMA1254",
+      "customerId": "cust-1",
+      "customerName": "John Doe",
+      "customerEmail": "john.doe@example.com",
+      "customerPhone": "+91 98765 43210",
+      "brideName": "Lakshmi Priya",
+      "groomName": "Karthikeya Sharma",
+      "eventDate": "2027-01-20",
+      "eventStartTime": "07:30 AM",
+      "eventEndTime": "02:00 PM",
+      "venueAddress": "Padmavathi Kalyana Mandapam, Tiruchanoor Road, Tirupati",
+      "guestCount": 250,
+      "specialInstructions": "Please arrange extra jasmine garlands at entrance.",
+      "items": [
+        {
+          "itemId": "pkg-traditional",
+          "name": "Traditional Wedding Package",
+          "code": "TMA-PKG-001",
+          "image": "/images/hero-mandap.jpg",
+          "price": 45000,
+          "quantity": 1,
+          "selectedColor": "Maroon & Gold",
+          "addOns": []
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 10000,
+      "couponCode": "SAVE10K",
+      "tax": 0,
+      "totalAmount": 45000,
+      "paidAmount": 15000,
+      "pendingBalance": 30000,
+      "paymentMethod": "UPI",
+      "paymentMode": "Advance",
+      "status": "Confirmed",
+      "createdAt": "2026-12-10T10:30:00Z"
+    },
+    {
+      "id": "#TMA1253",
+      "customerId": "cust-1",
+      "customerName": "John Doe",
+      "customerEmail": "john.doe@example.com",
+      "customerPhone": "+91 98765 43210",
+      "brideName": "Ananya Reddy",
+      "groomName": "Sai Kiran",
+      "eventDate": "2027-01-10",
+      "eventStartTime": "08:00 AM",
+      "eventEndTime": "04:00 PM",
+      "venueAddress": "TTD Cottages Lawn, Tirumala Hills",
+      "guestCount": 180,
+      "items": [
+        {
+          "itemId": "pkg-premium",
+          "name": "Premium Wedding Package",
+          "code": "TMA-PKG-002",
+          "image": "/images/premium-package.jpg",
+          "price": 75000,
+          "quantity": 1,
+          "selectedColor": "Royal Crimson & Gold",
+          "addOns": []
+        }
+      ],
+      "subtotal": 95000,
+      "discount": 20000,
+      "tax": 0,
+      "totalAmount": 75000,
+      "paidAmount": 40000,
+      "pendingBalance": 35000,
+      "paymentMethod": "Card",
+      "paymentMode": "Advance",
+      "status": "Preparation in Progress",
+      "createdAt": "2026-12-05T14:00:00Z"
+    },
+    {
+      "id": "#TMA1248",
+      "customerId": "cust-1",
+      "customerName": "John Doe",
+      "customerEmail": "john.doe@example.com",
+      "customerPhone": "+91 98765 43210",
+      "brideName": "Divya Sree",
+      "groomName": "Praveen Kumar",
+      "eventDate": "2026-12-05",
+      "eventStartTime": "10:00 AM",
+      "eventEndTime": "03:00 PM",
+      "venueAddress": "Sri Srinivasa Hall, Alipiri Road, Tirupati",
+      "guestCount": 120,
+      "items": [
+        {
+          "itemId": "cat-telugu-feast",
+          "name": "Catering Service",
+          "code": "TMA-CAT-301",
+          "image": "/images/catering-buffet.jpg",
+          "price": 25000,
+          "quantity": 1,
+          "addOns": []
+        }
+      ],
+      "subtotal": 25000,
+      "discount": 0,
+      "tax": 0,
+      "totalAmount": 25000,
+      "paidAmount": 25000,
+      "pendingBalance": 0,
+      "paymentMethod": "Net Banking",
+      "paymentMode": "Full",
+      "status": "Completed",
+      "createdAt": "2026-11-18T09:15:00Z"
+    },
+    {
+      "id": "#TMA1245",
+      "customerId": "cust-1",
+      "customerName": "John Doe",
+      "customerEmail": "john.doe@example.com",
+      "customerPhone": "+91 98765 43210",
+      "brideName": "Meghana Rao",
+      "groomName": "Harish Varma",
+      "eventDate": "2026-11-30",
+      "eventStartTime": "06:30 AM",
+      "eventEndTime": "12:00 PM",
+      "venueAddress": "Kapila Theertham Mandapam, Tirupati",
+      "guestCount": 150,
+      "items": [
+        {
+          "itemId": "poo-vedic-kit",
+          "name": "Complete Vedic Pooja & Brass Kit",
+          "code": "TMA-POO-701",
+          "image": "/images/pooja-lamp.jpg",
+          "price": 5500,
+          "quantity": 1,
+          "addOns": []
+        }
+      ],
+      "subtotal": 5500,
+      "discount": 0,
+      "tax": 0,
+      "totalAmount": 5500,
+      "paidAmount": 5500,
+      "pendingBalance": 0,
+      "paymentMethod": "UPI",
+      "paymentMode": "Full",
+      "status": "Completed",
+      "createdAt": "2026-11-12T11:00:00Z"
+    },
+    {
+      "id": "#TMA1246",
+      "customerId": "cust-1",
+      "customerName": "John Doe",
+      "customerEmail": "john.doe@example.com",
+      "customerPhone": "+91 98765 43210",
+      "brideName": "Sneha Nair",
+      "groomName": "Vikram Aditya",
+      "eventDate": "2026-11-28",
+      "eventStartTime": "09:00 AM",
+      "eventEndTime": "05:00 PM",
+      "venueAddress": "Renigunta Highway Resort, Tirupati",
+      "guestCount": 80,
+      "items": [
+        {
+          "itemId": "trn-bridal-car",
+          "name": "Transport Service",
+          "code": "TMA-TRN-401",
+          "image": "/images/wedding-car.jpg",
+          "price": 8000,
+          "quantity": 1,
+          "addOns": []
+        }
+      ],
+      "subtotal": 8000,
+      "discount": 0,
+      "tax": 0,
+      "totalAmount": 8000,
+      "paidAmount": 0,
+      "pendingBalance": 0,
+      "paymentMethod": "UPI",
+      "paymentMode": "Advance",
+      "status": "Cancelled",
+      "createdAt": "2026-11-10T16:45:00Z"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "QT-901",
+      "customerName": "Ramesh Naidu",
+      "customerPhone": "+91 99490 11223",
+      "customerEmail": "ramesh.naidu@example.com",
+      "eventDate": "2027-02-14",
+      "venue": "Tirumala Balaji Bhavan",
+      "decorationDesign": "Tirumala Floral Mandap Decor",
+      "mandapArrangement": "Golden Temple Mandapam",
+      "marriageHall": "Sri Venkateswara AC Kalyana Mandapam",
+      "accommodationRooms": 8,
+      "cateringMenu": "Authentic Telugu Vegetarian Feast",
+      "guestCount": 350,
+      "transport": "Bridal Sedan + 2 Guest Vans",
+      "photography": "Candid + 4K Drone Video",
+      "purohitService": true,
+      "poojaMaterials": true,
+      "nadaswaram": true,
+      "flowerArrangements": "Jasmine & Lotus Garlands",
+      "expectedBudget": 160000,
+      "additionalRequirements": "Need early morning 5:30 AM Muhurtham readiness.",
+      "quotedAmount": 155000,
+      "adminNotes": "Includes complimentary welcome board.",
+      "status": "Quoted",
+      "createdAt": "2026-12-15T08:00:00Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cpn-1",
+      "code": "TIRUMALA10",
+      "discountType": "percentage",
+      "discountValue": 10,
+      "minAmount": 20000,
+      "validUntil": "2027-12-31",
+      "usageLimit": 100,
+      "usedCount": 14,
+      "active": true,
+      "description": "10% OFF on orders above ₹20,000"
+    },
+    {
+      "id": "cpn-2",
+      "code": "WEDDING5000",
+      "discountType": "fixed",
+      "discountValue": 5000,
+      "minAmount": 45000,
+      "validUntil": "2027-06-30",
+      "usageLimit": 50,
+      "usedCount": 8,
+      "active": true,
+      "description": "Flat ₹5,000 OFF on Wedding Packages"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "title": "Royal Rose & Marigold Mandap",
+      "categorySlug": "decorations",
+      "image": "/images/hero-mandap.jpg",
+      "linkedItemId": "pkg-traditional",
+      "description": "Executed at Padmavathi Kalyana Mandapam, Tirupati"
+    },
+    {
+      "id": "gal-2",
+      "title": "Golden Temple Stage Setup",
+      "categorySlug": "mandap-designs",
+      "image": "/images/premium-package.jpg",
+      "linkedItemId": "pkg-premium",
+      "description": "Traditional golden pillar mandapam with brass lamps"
+    },
+    {
+      "id": "gal-3",
+      "title": "Ivory & Jasmine Garden Mandap",
+      "categorySlug": "packages",
+      "image": "/images/royal-package.jpg",
+      "linkedItemId": "pkg-grand",
+      "description": "Grand daylight wedding arrangement with hanging florals"
+    },
+    {
+      "id": "gal-4",
+      "title": "Telugu Kalyana Bhojanam Buffet",
+      "categorySlug": "catering",
+      "image": "/images/catering-buffet.jpg",
+      "linkedItemId": "cat-telugu-feast",
+      "description": "Golden chafing dishes and traditional South Indian feast"
+    },
+    {
+      "id": "gal-5",
+      "title": "Floral Decorated Bridal Car",
+      "categorySlug": "transport",
+      "image": "/images/wedding-car.jpg",
+      "linkedItemId": "trn-bridal-car",
+      "description": "Fresh rose garland car decoration for Muhurtham arrival"
+    },
+    {
+      "id": "gal-6",
+      "title": "Vedic Brass Lamp & Pooja Setup",
+      "categorySlug": "pooja-items",
+      "image": "/images/pooja-lamp.jpg",
+      "linkedItemId": "poo-vedic-kit",
+      "description": "Auspicious Kuthu Vilakku & ritual arrangement"
+    }
+  ],
+  "calendarBlocks": [
+    {
+      "id": "blk-1",
+      "date": "2027-01-25",
+      "reason": "Full Capacity - Auspicious Muhurtham Day",
+      "maxCapacity": 3
+    }
+  ],
+  "customer": {
+    "id": "cust-1",
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "phone": "+91 98765 43210",
+    "addresses": [
+      {
+        "id": "addr-1",
+        "label": "Primary Venue",
+        "venueName": "Padmavathi Kalyana Mandapam",
+        "addressLine": "Tiruchanoor Road, Near Temple Arch",
+        "city": "Tirupati",
+        "pincode": "517501",
+        "isDefault": true
+      },
+      {
+        "id": "addr-2",
+        "label": "Family Residence",
+        "venueName": "Balaji Nagar",
+        "addressLine": "Plot 42, SV University Road",
+        "city": "Tirupati",
+        "pincode": "517502",
+        "isDefault": false
+      }
+    ]
+  },
+  "notifications": [
+    {
+      "id": "notif-1",
+      "title": "Booking Confirmed (#TMA1254)",
+      "message": "Your Traditional Wedding Package for 20 Jan 2027 is confirmed.",
+      "type": "booking",
+      "read": false,
+      "createdAt": "2026-12-10T10:35:00Z"
+    },
+    {
+      "id": "notif-2",
+      "title": "Preparation In Progress (#TMA1253)",
+      "message": "Floral & mandap team has started stage preparation for 10 Jan 2027.",
+      "type": "update",
+      "read": false,
+      "createdAt": "2026-12-18T09:00:00Z"
+    },
+    {
+      "id": "notif-3",
+      "title": "Festive Offer: Extra 10% OFF",
+      "message": "Use code TIRUMALA10 on wedding packages & decorations.",
+      "type": "offer",
+      "read": true,
+      "createdAt": "2026-12-01T08:00:00Z"
+    }
+  ],
+  "banners": [
+    {
+      "id": "ban-1",
+      "title": "Complete Wedding Solutions at Tirumala",
+      "subtitle": "Sacred Mandaps, Floral Decor, Catering & Complete Planning",
+      "ctaText": "Book Your Wedding →",
+      "ctaLink": "/shop",
+      "image": "/images/hero-mandap.jpg",
+      "active": true
+    },
+    {
+      "id": "ban-2",
+      "title": "Royal Temple Wedding Packages",
+      "subtitle": "Save up to ₹25,000 on Grand & Premium Wedding Combos",
+      "ctaText": "Explore Packages →",
+      "ctaLink": "/shop?category=packages",
+      "image": "/images/premium-package.jpg",
+      "active": true
+    },
+    {
+      "id": "ban-3",
+      "title": "Customise Your Dream Wedding",
+      "subtitle": "Pick your mandap, catering, rooms & purohit in one quote",
+      "ctaText": "Get Custom Quote →",
+      "ctaLink": "/custom-package",
+      "image": "/images/royal-package.jpg",
+      "active": true
+    }
+  ],
+  "settings": {
+    "businessName": "Tirumala A1 Wedding Planner",
+    "tagline": "TIRUMALA",
+    "phone": "+91 98765 43210",
+    "whatsapp": "+919876543210",
+    "email": "bookings@tirumalaa1weddings.com",
+    "officeAddress": "14-2-88, Sannidhi Street, Near Govindaraja Swamy Temple, Tirupati, AP 517501",
+    "advancePercentage": 30,
+    "gstPercentage": 0
+  },
+  "staff": [
+    {
+      "id": "stf-1",
+      "name": "Venkatesh Rao",
+      "email": "venkatesh@tirumalaa1.com",
+      "role": "Super Admin",
+      "active": true,
+      "lastActive": "2026-12-20 19:45"
+    },
+    {
+      "id": "stf-2",
+      "name": "Padma Kumari",
+      "email": "padma@tirumalaa1.com",
+      "role": "Booking Manager",
+      "active": true,
+      "lastActive": "2026-12-20 18:10"
+    },
+    {
+      "id": "stf-3",
+      "name": "Suresh Babu",
+      "email": "suresh@tirumalaa1.com",
+      "role": "Catalogue Manager",
+      "active": true,
+      "lastActive": "2026-12-19 16:30"
+    }
+  ]
+}
