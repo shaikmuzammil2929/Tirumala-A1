@@ -1,16 +1,8 @@
 export type CategorySlug =
-  | "packages"
   | "decorations"
   | "mandap-designs"
-  | "marriage-halls"
-  | "accommodation"
-  | "transport"
-  | "catering"
   | "photography"
-  | "pooja-items"
-  | "purohit-services"
-  | "nadaswaram"
-  | "flower-decorations";
+  | "packages";
 
 export interface Category {
   id: string;
@@ -20,9 +12,22 @@ export interface Category {
   description: string;
   features: string;
   image: string;
+  bannerImage?: string;
   iconName: string;
+  subcategories: string[];
+  photoCount: number;
+  videoCount: number;
   active: boolean;
   displayOrder: number;
+}
+
+export interface MediaAsset {
+  id: string;
+  type: "photo" | "video";
+  url: string;
+  thumbnail?: string;
+  duration?: string;
+  title?: string;
 }
 
 export interface AddOnService {
@@ -37,9 +42,11 @@ export interface CatalogItem {
   code: string;
   name: string;
   categorySlug: CategorySlug;
-  type: "package" | "decoration" | "service";
+  subcategory?: string;
+  type: "package" | "decoration" | "mandap" | "photography";
+  packageTier?: "Basic" | "Premium" | "Royal" | "Custom";
   theme: "Traditional" | "Royal" | "Temple" | "Modern" | "Floral";
-  badge?: "Popular" | "Best Value" | "Recommended" | "Customizable" | "New";
+  badge?: "Popular" | "Best Value" | "Recommended" | "Customizable" | "Featured" | "Royal" | "Custom" | "New";
   highlightTag?: string;
   originalPrice: number;
   price: number;
@@ -47,10 +54,13 @@ export interface CatalogItem {
   reviewCount: number;
   description: string;
   images: string[];
+  media: MediaAsset[];
   includes: { icon: string; label: string }[];
+  includedServiceKeys?: string[];
   colors: string[];
   customizations: string[];
   addOns: AddOnService[];
+  bookingEnabled: boolean;
   featured: boolean;
   popular: boolean;
   latest: boolean;
@@ -58,17 +68,19 @@ export interface CatalogItem {
 }
 
 export type BookingStatus =
-  | "Pending Confirmation"
-  | "Confirmed"
-  | "Preparation in Progress"
-  | "Ready for Event"
-  | "Completed"
+  | "New Booking Request"
+  | "Under Review"
+  | "Customer Contacted"
+  | "Booking Confirmed"
+  | "Work in Progress"
+  | "Booking Completed"
   | "Cancelled";
 
 export interface BookingItem {
   itemId: string;
   name: string;
   code: string;
+  categorySlug?: CategorySlug;
   image: string;
   price: number;
   quantity: number;
@@ -77,14 +89,15 @@ export interface BookingItem {
 }
 
 export interface Booking {
-  id: string; // e.g. #TMA1254
+  id: string;
   customerId: string;
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  customerWhatsapp?: string;
   brideName: string;
   groomName: string;
-  eventDate: string; // YYYY-MM-DD
+  eventDate: string;
   eventStartTime: string;
   eventEndTime: string;
   venueAddress: string;
@@ -156,7 +169,7 @@ export interface GalleryItem {
 
 export interface CalendarBlock {
   id: string;
-  date: string; // YYYY-MM-DD
+  date: string;
   reason: string;
   maxCapacity: number;
 }
@@ -176,7 +189,20 @@ export interface CustomerProfile {
   name: string;
   email: string;
   phone: string;
+  whatsapp?: string;
+  registeredOn?: string;
+  bookingsCount?: number;
+  active?: boolean;
   addresses: CustomerAddress[];
+}
+
+export interface CustomerLoginLog {
+  id: string;
+  customerName: string;
+  contact: string;
+  loginTime: string;
+  device: "Android" | "iOS" | "Web";
+  location: string;
 }
 
 export interface NotificationItem {
@@ -194,7 +220,9 @@ export interface BannerSlide {
   subtitle: string;
   ctaText: string;
   ctaLink: string;
+  categorySlug?: CategorySlug | "all";
   image: string;
+  displayOrder: number;
   active: boolean;
 }
 
@@ -207,6 +235,10 @@ export interface WebsiteSettings {
   officeAddress: string;
   advancePercentage: number;
   gstPercentage: number;
+  showTrustBar: boolean;
+  showCategories: boolean;
+  showFeaturedPackages: boolean;
+  showCustomQuote: boolean;
 }
 
 export interface StaffMember {

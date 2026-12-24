@@ -30,21 +30,22 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-  const nextId = `#TMA${Math.floor(1255 + Math.random() * 8000)}`;
+  const nextId = `BK-${Math.floor(1039 + Math.random() * 8000)}`;
 
   const newBooking: Booking = {
     id: nextId,
     customerId: body.customerId || "cust-1",
-    customerName: body.customerName || "John Doe",
-    customerEmail: body.customerEmail || "john.doe@example.com",
+    customerName: body.customerName || "Ravi Kumar",
+    customerEmail: body.customerEmail || "ravi.kumar@example.com",
     customerPhone: body.customerPhone || "+91 98765 43210",
+    customerWhatsapp: body.customerWhatsapp || body.customerPhone || "+91 98765 43210",
     brideName: body.brideName || "Bride",
     groomName: body.groomName || "Groom",
     eventDate: body.eventDate,
     eventStartTime: body.eventStartTime || "08:00 AM",
     eventEndTime: body.eventEndTime || "02:00 PM",
     venueAddress: body.venueAddress || "Tirumala / Tirupati",
-    guestCount: Number(body.guestCount) || 150,
+    guestCount: Number(body.guestCount) || 200,
     specialInstructions: body.specialInstructions || "",
     items: body.items || [],
     subtotal: Number(body.subtotal) || 0,
@@ -59,7 +60,7 @@ export async function POST(req: NextRequest) {
     ),
     paymentMethod: body.paymentMethod || "UPI",
     paymentMode: body.paymentMode || "Advance",
-    status: "Pending Confirmation",
+    status: "New Booking Request",
     createdAt: new Date().toISOString(),
   };
 

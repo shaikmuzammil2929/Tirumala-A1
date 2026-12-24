@@ -9,25 +9,39 @@ export async function POST(req: NextRequest) {
     code: body.code || `TMA-${Math.floor(100 + Math.random() * 899)}`,
     name: body.name,
     categorySlug: body.categorySlug || "decorations",
+    subcategory: body.subcategory || "Stage Decor",
     type: body.type || "decoration",
+    packageTier: body.packageTier,
     theme: body.theme || "Traditional",
     badge: body.badge || undefined,
-    originalPrice: Number(body.originalPrice) || Number(body.price) || 15000,
-    price: Number(body.price) || 12000,
+    originalPrice: Number(body.originalPrice) || 0,
+    price: Number(body.price) || 0,
     rating: 4.9,
     reviewCount: 12,
     description: body.description || "Curated Tirumala A1 wedding service.",
-    images: body.images?.length ? body.images : ["/images/hero-mandap.jpg"],
+    images: body.images?.length ? body.images : ["/images/hero-slide-2.png"],
+    media: body.media?.length
+      ? body.media
+      : [
+          {
+            id: `m-${Date.now()}`,
+            type: "photo",
+            url: body.images?.[0] || "/images/hero-slide-2.png",
+            title: body.name,
+          },
+        ],
     includes: body.includes?.length
       ? body.includes
       : [{ icon: "Sparkles", label: "Complete Setup & Coordination" }],
+    includedServiceKeys: body.includedServiceKeys || [],
     colors: body.colors?.length ? body.colors : ["Maroon & Gold", "Ivory & Rose"],
     customizations: body.customizations?.length ? body.customizations : ["Custom Floral Arch"],
     addOns: [],
+    bookingEnabled: body.bookingEnabled !== undefined ? Boolean(body.bookingEnabled) : true,
     featured: Boolean(body.featured),
     popular: Boolean(body.popular),
     latest: true,
-    active: true,
+    active: body.active !== undefined ? Boolean(body.active) : true,
   };
 
   const updated = updateDb((db) => ({

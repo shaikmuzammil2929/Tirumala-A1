@@ -27,9 +27,9 @@ export default function MyOrdersPage() {
 
   const counts = useMemo(() => {
     const upcoming = bookings.filter(
-      (b) => b.status !== "Completed" && b.status !== "Cancelled"
+      (b) => b.status !== "Booking Completed" && b.status !== "Cancelled"
     ).length;
-    const completed = bookings.filter((b) => b.status === "Completed").length;
+    const completed = bookings.filter((b) => b.status === "Booking Completed").length;
     const cancelled = bookings.filter((b) => b.status === "Cancelled").length;
     return { all: bookings.length, upcoming, completed, cancelled };
   }, [bookings]);
@@ -37,11 +37,11 @@ export default function MyOrdersPage() {
   const filteredOrders = useMemo(() => {
     if (activeTab === "upcoming") {
       return bookings.filter(
-        (b) => b.status !== "Completed" && b.status !== "Cancelled"
+        (b) => b.status !== "Booking Completed" && b.status !== "Cancelled"
       );
     }
     if (activeTab === "completed") {
-      return bookings.filter((b) => b.status === "Completed");
+      return bookings.filter((b) => b.status === "Booking Completed");
     }
     if (activeTab === "cancelled") {
       return bookings.filter((b) => b.status === "Cancelled");
@@ -51,27 +51,29 @@ export default function MyOrdersPage() {
 
   const getStatusBadge = (status: Booking["status"]) => {
     switch (status) {
-      case "Confirmed":
-      case "Pending Confirmation":
+      case "Booking Confirmed":
+      case "New Booking Request":
+      case "Customer Contacted":
         return {
-          label: status === "Confirmed" ? "Upcoming" : "Pending",
+          label: status === "Booking Confirmed" ? "Confirmed" : "New Request",
           cls: "bg-emerald-600 text-white",
           icon: Calendar,
         };
-      case "Preparation in Progress":
-      case "Ready for Event":
+      case "Under Review":
+      case "Work in Progress":
         return {
-          label: status === "Preparation in Progress" ? "In Progress" : "Ready",
+          label: status === "Work in Progress" ? "In Progress" : "Under Review",
           cls: "bg-amber-500 text-white",
           icon: Clock,
         };
-      case "Completed":
+      case "Booking Completed":
         return {
           label: "Completed",
           cls: "bg-emerald-600 text-white",
           icon: CheckCircle2,
         };
       case "Cancelled":
+      default:
         return {
           label: "Cancelled",
           cls: "bg-neutral-500 text-white",
@@ -316,7 +318,7 @@ export default function MyOrdersPage() {
                 Contact Planner
               </a>
               {selectedOrder.status !== "Cancelled" &&
-                selectedOrder.status !== "Completed" && (
+                selectedOrder.status !== "Booking Completed" && (
                   <button
                     type="button"
                     onClick={() => handleCancelRequest(selectedOrder.id)}

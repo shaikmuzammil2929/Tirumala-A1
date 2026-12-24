@@ -8,6 +8,7 @@ import {
   CatalogItem,
   Category,
   Coupon,
+  CustomerLoginLog,
   CustomerProfile,
   CustomQuoteRequest,
   GalleryItem,
@@ -22,8 +23,10 @@ import {
   INITIAL_CATEGORIES,
   INITIAL_COUPONS,
   INITIAL_CUSTOMER,
+  INITIAL_CUSTOMERS_LIST,
   INITIAL_GALLERY,
   INITIAL_ITEMS,
+  INITIAL_LOGIN_LOGS,
   INITIAL_NOTIFICATIONS,
   INITIAL_QUOTES,
   INITIAL_SETTINGS,
@@ -47,6 +50,8 @@ interface AppContextValue {
   gallery: GalleryItem[];
   calendarBlocks: CalendarBlock[];
   customer: CustomerProfile;
+  customersList: CustomerProfile[];
+  loginLogs: CustomerLoginLog[];
   notifications: NotificationItem[];
   banners: BannerSlide[];
   settings: WebsiteSettings;
@@ -78,6 +83,7 @@ interface AppContextValue {
   setCoupons: React.Dispatch<React.SetStateAction<Coupon[]>>;
   setCalendarBlocks: React.Dispatch<React.SetStateAction<CalendarBlock[]>>;
   setCustomer: React.Dispatch<React.SetStateAction<CustomerProfile>>;
+  setCustomersList: React.Dispatch<React.SetStateAction<CustomerProfile[]>>;
   setNotifications: React.Dispatch<React.SetStateAction<NotificationItem[]>>;
   setBanners: React.Dispatch<React.SetStateAction<BannerSlide[]>>;
   setGallery: React.Dispatch<React.SetStateAction<GalleryItem[]>>;
@@ -95,6 +101,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [gallery, setGallery] = useState<GalleryItem[]>(INITIAL_GALLERY);
   const [calendarBlocks, setCalendarBlocks] = useState<CalendarBlock[]>(INITIAL_CALENDAR_BLOCKS);
   const [customer, setCustomer] = useState<CustomerProfile>(INITIAL_CUSTOMER);
+  const [customersList, setCustomersList] = useState<CustomerProfile[]>(INITIAL_CUSTOMERS_LIST);
+  const [loginLogs, setLoginLogs] = useState<CustomerLoginLog[]>(INITIAL_LOGIN_LOGS);
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
   const [banners, setBanners] = useState<BannerSlide[]>(INITIAL_BANNERS);
   const [settings, setSettings] = useState<WebsiteSettings>(INITIAL_SETTINGS);
@@ -102,29 +110,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const [cart, setCart] = useState<CartEntry[]>([
     {
-      cartKey: "pkg-traditional__default",
-      item: INITIAL_ITEMS[0],
+      cartKey: "pkg-essential__default",
+      item: INITIAL_ITEMS.find((i) => i.id === "pkg-essential") || INITIAL_ITEMS[0],
       quantity: 1,
-      selectedColor: INITIAL_ITEMS[0].colors[0],
-      selectedAddOns: [],
-    },
-    {
-      cartKey: "cat-telugu-feast__default",
-      item: INITIAL_ITEMS[6],
-      quantity: 1,
-      selectedColor: INITIAL_ITEMS[6].colors[0],
-      selectedAddOns: [],
-    },
-    {
-      cartKey: "trn-bridal-car__default",
-      item: INITIAL_ITEMS[7],
-      quantity: 1,
-      selectedColor: INITIAL_ITEMS[7].colors[0],
+      selectedColor: "Maroon & Gold",
       selectedAddOns: [],
     },
   ]);
 
-  const [wishlist, setWishlist] = useState<string[]>(["pkg-traditional", "pkg-premium"]);
+  const [wishlist, setWishlist] = useState<string[]>(["pkg-essential", "dec-royal-stage"]);
   const [isLoggedIn, setIsLoggedIn] = useState(true);
   const [appFrameMode, setAppFrameMode] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -148,6 +142,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (data.gallery) setGallery(data.gallery);
       if (data.calendarBlocks) setCalendarBlocks(data.calendarBlocks);
       if (data.customer) setCustomer(data.customer);
+      if (data.customersList) setCustomersList(data.customersList);
+      if (data.loginLogs) setLoginLogs(data.loginLogs);
       if (data.notifications) setNotifications(data.notifications);
       if (data.banners) setBanners(data.banners);
       if (data.settings) setSettings(data.settings);
@@ -159,31 +155,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshStore();
-    try {
-      const savedCart = localStorage.getItem("tma_cart");
-      if (savedCart) setCart(JSON.parse(savedCart));
-      const savedWish = localStorage.getItem("tma_wishlist");
-      if (savedWish) setWishlist(JSON.parse(savedWish));
-    } catch {
-      // ignore storage errors
-    }
   }, [refreshStore]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("tma_cart", JSON.stringify(cart));
-    } catch {
-      // ignore
-    }
-  }, [cart]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("tma_wishlist", JSON.stringify(wishlist));
-    } catch {
-      // ignore
-    }
-  }, [wishlist]);
 
   const addToCart = useCallback(
     (
@@ -211,7 +183,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           },
         ];
       });
-      showToast(`Added "${item.name}" to cart`);
+      showToast(`Added "${item.name}" to your booking list`);
     },
     [showToast]
   );
@@ -256,6 +228,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         gallery,
         calendarBlocks,
         customer,
+        customersList,
+        loginLogs,
         notifications,
         banners,
         settings,
@@ -283,6 +257,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setCoupons,
         setCalendarBlocks,
         setCustomer,
+        setCustomersList,
         setNotifications,
         setBanners,
         setGallery,

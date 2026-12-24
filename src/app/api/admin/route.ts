@@ -11,6 +11,8 @@ export async function PATCH(req: NextRequest) {
         return { ...db, settings: { ...db.settings, ...(data as object) } };
       case "customer":
         return { ...db, customer: { ...db.customer, ...(data as object) } };
+      case "customersList":
+        return { ...db, customersList: data as typeof db.customersList };
       case "coupons":
         return { ...db, coupons: data as typeof db.coupons };
       case "calendarBlocks":

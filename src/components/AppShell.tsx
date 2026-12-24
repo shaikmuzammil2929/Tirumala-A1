@@ -4,22 +4,25 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Camera,
   ClipboardList,
+  Crown,
+  Flower2,
   Grid2x2,
   Heart,
   Home,
+  Layers,
   Menu,
   MessageCircle,
+  Monitor,
   Phone,
   Search,
-  ShoppingBag,
   ShoppingCart,
   Smartphone,
   Sparkles,
   User,
   X,
   Image as ImageIcon,
-  Monitor,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
@@ -62,32 +65,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     );
   }
 
+  // Bottom Navigation matching image copy 15.png: Home | Decorations | Mandap Designs | Photography | Packages
   const navItems = [
     { href: "/", label: "Home", icon: Home, active: pathname === "/" },
     {
-      href: "/categories",
-      label: "Categories",
-      icon: Grid2x2,
-      active: pathname.startsWith("/categories"),
+      href: "/decorations",
+      label: "Decorations",
+      icon: Flower2,
+      active: pathname.startsWith("/decorations"),
     },
     {
-      href: "/shop",
-      label: "Shop",
-      icon: ShoppingBag,
-      active: pathname.startsWith("/shop") || pathname.startsWith("/product"),
-      isCenter: true,
+      href: "/mandap-designs",
+      label: "Mandap\nDesigns",
+      icon: Crown,
+      active: pathname.startsWith("/mandap-designs"),
     },
     {
-      href: "/orders",
-      label: "My Orders",
-      icon: ClipboardList,
-      active: pathname.startsWith("/orders"),
+      href: "/photography",
+      label: "Photography",
+      icon: Camera,
+      active: pathname.startsWith("/photography"),
     },
     {
-      href: "/account",
-      label: "Account",
-      icon: User,
-      active: pathname.startsWith("/account"),
+      href: "/packages",
+      label: "Packages",
+      icon: Layers,
+      active: pathname.startsWith("/packages"),
     },
   ];
 
@@ -207,7 +210,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         }`}
       >
         <a
-          href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}?text=Namaste%20Tirumala%20A1%20Wedding%20Planner,%20I%20would%20like%20to%20enquire%20about%20wedding%20packages.`}
+          href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}?text=Namaste%20Tirumala%20A1%20Wedding%20Planner,%20I%20would%20like%20to%20enquire%20about%20wedding%20services.`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp Support"
@@ -224,51 +227,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </a>
       </div>
 
-      {/* Bottom Navigation Bar (App Model) */}
+      {/* Bottom Navigation Bar (matching image copy 15.png) */}
       <nav
         className={`fixed bottom-0 z-40 border-t border-[#ebd9c5] bg-white/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(128,11,37,0.08)] ${
           appFrameMode ? "left-1/2 -translate-x-1/2 w-full max-w-[430px]" : "left-0 right-0"
         }`}
       >
-        <div className="mx-auto flex max-w-2xl items-center justify-around px-2 py-1.5">
+        <div className="mx-auto grid max-w-2xl grid-cols-5 items-center px-1.5 py-1.5">
           {navItems.map((nav) => {
             const Icon = nav.icon;
-            if (nav.isCenter) {
-              return (
-                <Link
-                  key={nav.href}
-                  href={nav.href}
-                  className={`flex flex-col items-center justify-center rounded-full px-5 py-1.5 transition ${
-                    nav.active
-                      ? "maroon-gradient text-white ring-2 ring-amber-400 shadow-md -translate-y-1"
-                      : "bg-[#800b25]/90 text-white ring-2 ring-amber-300/80 shadow-sm hover:bg-[#800b25]"
-                  }`}
-                >
-                  <Icon className="h-5 w-5" />
-                  <span className="mt-0.5 text-[10px] font-bold">{nav.label}</span>
-                </Link>
-              );
-            }
-
             return (
               <Link
                 key={nav.href}
                 href={nav.href}
-                className={`flex flex-col items-center justify-center rounded-2xl px-3 py-1.5 transition ${
+                className={`flex flex-col items-center justify-center rounded-2xl px-1.5 py-1.5 text-center transition ${
                   nav.active
                     ? "maroon-gradient text-white shadow-sm"
-                    : "text-[#6c2b35] hover:bg-[#fcebef]"
+                    : "text-[#800b25] hover:bg-[#fcebef]"
                 }`}
               >
-                <Icon className="h-5 w-5" />
-                <span className="mt-0.5 text-[10px] font-semibold">{nav.label}</span>
+                <Icon className="h-5 w-5 shrink-0" />
+                <span className="mt-0.5 whitespace-pre-line text-[10px] font-bold leading-tight">
+                  {nav.label}
+                </span>
               </Link>
             );
           })}
         </div>
       </nav>
 
-      {/* Slide-out Navigation Drawer */}
+      {/* Slide-out Navigation Drawer (Customer Only - No Admin Link) */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex">
           <div
@@ -296,13 +284,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex-1 overflow-y-auto p-3 space-y-1">
               {[
                 { href: "/", label: "Home", icon: Home },
-                { href: "/shop", label: "Shop All Services", icon: ShoppingBag },
-                { href: "/categories", label: "Shop by Category", icon: Grid2x2 },
-                { href: "/custom-package", label: "Custom Wedding Package", icon: Sparkles },
+                { href: "/decorations", label: "Decorations", icon: Flower2 },
+                { href: "/mandap-designs", label: "Mandap Designs", icon: Crown },
+                { href: "/photography", label: "Photography", icon: Camera },
+                { href: "/packages", label: "Wedding Packages", icon: Layers },
+                { href: "/custom-package", label: "Custom Wedding Quote", icon: Sparkles },
+                { href: "/categories", label: "All Categories", icon: Grid2x2 },
                 { href: "/gallery", label: "Wedding Gallery", icon: ImageIcon },
                 { href: "/orders", label: "My Orders & Bookings", icon: ClipboardList },
                 { href: "/wishlist", label: `Wishlist (${wishlist.length})`, icon: Heart },
-                { href: "/cart", label: `Shopping Cart (${cartCount})`, icon: ShoppingCart },
+                { href: "/cart", label: `Booking List (${cartCount})`, icon: ShoppingCart },
                 {
                   href: "/account",
                   label: `My Account${unreadCount ? ` (${unreadCount} alerts)` : ""}`,

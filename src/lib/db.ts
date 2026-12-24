@@ -7,8 +7,10 @@ import {
   INITIAL_CATEGORIES,
   INITIAL_COUPONS,
   INITIAL_CUSTOMER,
+  INITIAL_CUSTOMERS_LIST,
   INITIAL_GALLERY,
   INITIAL_ITEMS,
+  INITIAL_LOGIN_LOGS,
   INITIAL_NOTIFICATIONS,
   INITIAL_QUOTES,
   INITIAL_SETTINGS,
@@ -21,6 +23,7 @@ import {
   CatalogItem,
   Category,
   Coupon,
+  CustomerLoginLog,
   CustomerProfile,
   CustomQuoteRequest,
   GalleryItem,
@@ -38,6 +41,8 @@ export interface DatabaseState {
   gallery: GalleryItem[];
   calendarBlocks: CalendarBlock[];
   customer: CustomerProfile;
+  customersList: CustomerProfile[];
+  loginLogs: CustomerLoginLog[];
   notifications: NotificationItem[];
   banners: BannerSlide[];
   settings: WebsiteSettings;
@@ -57,6 +62,8 @@ function getInitialState(): DatabaseState {
     gallery: INITIAL_GALLERY,
     calendarBlocks: INITIAL_CALENDAR_BLOCKS,
     customer: INITIAL_CUSTOMER,
+    customersList: INITIAL_CUSTOMERS_LIST,
+    loginLogs: INITIAL_LOGIN_LOGS,
     notifications: INITIAL_NOTIFICATIONS,
     banners: INITIAL_BANNERS,
     settings: INITIAL_SETTINGS,
@@ -73,7 +80,14 @@ export function readDb(): DatabaseState {
       return initial;
     }
     const raw = fs.readFileSync(DB_FILE, "utf-8");
-    return JSON.parse(raw) as DatabaseState;
+    const parsed = JSON.parse(raw) as Partial<DatabaseState>;
+    const initial = getInitialState();
+    return {
+      ...initial,
+      ...parsed,
+      customersList: parsed.customersList ?? initial.customersList,
+      loginLogs: parsed.loginLogs ?? initial.loginLogs,
+    };
   } catch {
     return getInitialState();
   }
@@ -84,7 +98,7 @@ export function writeDb(state: DatabaseState): DatabaseState {
     fs.mkdirSync(DATA_DIR, { recursive: true });
     fs.writeFileSync(DB_FILE, JSON.stringify(state, null, 2), "utf-8");
   } catch {
-    // Fallback if filesystem is read-only (e.g. serverless)
+    // Fallback if filesystem is read-only
   }
   return state;
 }
