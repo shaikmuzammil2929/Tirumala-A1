@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { GrandCategoryBanner } from "@/components/GrandCategoryBanner";
 
 const COMPARISON_ROWS = [
   { service: "Decorations", basic: true, premium: true, royal: true },
@@ -38,28 +39,13 @@ export default function PackagesPage() {
 
   return (
     <div className="space-y-4 pb-8">
-      {/* Curved Maroon Banner matching image copy 19.png */}
-      <div className="relative overflow-hidden border-b border-[#ebd9c5] min-h-[160px] sm:min-h-[195px] flex items-center bg-[#5e0619]">
-        <div className="relative z-10 w-[56%] sm:w-[46%] maroon-gradient p-4 sm:p-6 text-white rounded-r-[48px] shadow-xl border-r-2 border-amber-300/80">
-          <div className="text-amber-300">
-            <Gift className="h-6 w-6" />
-          </div>
-          <h1 className="mt-1 font-serif-display text-xl sm:text-2xl font-extrabold leading-tight">
-            Wedding Packages
-          </h1>
-          <p className="mt-1 text-[11px] sm:text-xs text-amber-100/90 leading-snug">
-            Complete Wedding Solutions with Flexible Inclusions
-          </p>
-        </div>
-
-        <div className="absolute inset-y-0 right-0 w-[60%] sm:w-[64%]">
-          <img
-            src="/images/hero-slide-2.png"
-            alt="Wedding Packages"
-            className="h-full w-full object-cover"
-          />
-        </div>
-      </div>
+      {/* Grand Curved Maroon & Golden Divider Banner */}
+      <GrandCategoryBanner
+        title="Wedding Packages"
+        subtitle="Complete Wedding Solutions with Flexible Inclusions"
+        image="/images/hero-slide-3.png"
+        icon={<Gift className="h-6 w-6" />}
+      />
 
       {/* Section Title */}
       <div className="px-3 md:px-6">
