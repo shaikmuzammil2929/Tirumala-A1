@@ -19,7 +19,7 @@ function PhotographyContent() {
     <CategoryGalleryView
       bannerTitle="Photography"
       bannerSubtitle="Candid, Traditional, Pre-Wedding & 4K Cinematic Drone"
-      bannerImage="/images/camera-photo.jpg"
+      bannerImage="/images/photography-banner-bg.png"
       bannerIcon={<Camera className="h-6 w-6" />}
       galleryTitle="Photography Gallery"
       bookButtonLabel="Book Photography Service"

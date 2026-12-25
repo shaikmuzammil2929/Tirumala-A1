@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Calendar,
-  ChevronLeft,
   ChevronRight,
   Film,
   Heart,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import { CatalogItem, MediaAsset } from "@/lib/types";
 import { useApp } from "@/context/AppContext";
+import { GrandCategoryBanner } from "@/components/GrandCategoryBanner";
 
 interface CategoryGalleryViewProps {
   bannerTitle: string;
@@ -70,37 +70,14 @@ export function CategoryGalleryView({
 
   return (
     <div className="space-y-4 pb-8">
-      {/* Curved Maroon & Image Split Banner (matching image copy 17.png & 18.png) */}
-      <div className="relative overflow-hidden border-b border-[#ebd9c5] min-h-[150px] sm:min-h-[190px] flex items-center bg-[#5e0619]">
-        <div className="relative z-10 w-[55%] sm:w-[46%] maroon-gradient p-4 sm:p-6 text-white rounded-r-[48px] shadow-xl border-r-2 border-amber-300/80">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-100 hover:bg-white/25"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" /> Back
-            </button>
-          )}
-          <div className="flex items-center gap-2 text-amber-300">
-            {bannerIcon}
-          </div>
-          <h1 className="mt-1 font-serif-display text-xl sm:text-2xl font-extrabold leading-tight">
-            {bannerTitle}
-          </h1>
-          <p className="mt-1 text-[11px] sm:text-xs text-amber-100/90 leading-snug">
-            {bannerSubtitle}
-          </p>
-        </div>
-
-        <div className="absolute inset-y-0 right-0 w-[62%] sm:w-[64%]">
-          <img
-            src={bannerImage}
-            alt={bannerTitle}
-            className="h-full w-full object-cover"
-          />
-        </div>
-      </div>
+      {/* Grand Curved Maroon & Golden Divider Banner */}
+      <GrandCategoryBanner
+        title={bannerTitle}
+        subtitle={bannerSubtitle}
+        image={bannerImage}
+        icon={bannerIcon}
+        onBack={onBack}
+      />
 
       {/* Gallery Title with Gold Lines */}
       <div className="px-3 md:px-6">

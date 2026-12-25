@@ -19,7 +19,7 @@ function MandapContent() {
     <CategoryGalleryView
       bannerTitle="Mandap Designs"
       bannerSubtitle="Traditional & Modern Mandap Setups"
-      bannerImage="/images/hero-slide-1.png"
+      bannerImage="/images/mandap-banner-bg.png"
       bannerIcon={<Crown className="h-6 w-6" />}
       galleryTitle="Mandap Designs Gallery"
       bookButtonLabel="Book This Mandap Design"

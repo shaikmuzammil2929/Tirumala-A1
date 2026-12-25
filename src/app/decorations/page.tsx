@@ -6,6 +6,7 @@ import { ChevronRight, Flower2, Image as ImageIcon } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { CategoryGalleryView } from "@/components/CategoryGalleryView";
+import { GrandCategoryBanner } from "@/components/GrandCategoryBanner";
 
 const DECOR_TYPES = [
   { key: "All", label: "All", icon: "Flower2" },
@@ -42,7 +43,7 @@ function DecorationsContent() {
       <CategoryGalleryView
         bannerTitle={activeItem ? activeItem.name : "Decorations"}
         bannerSubtitle="Elegant & Memorable Wedding Decorations"
-        bannerImage={activeItem?.images[0] || "/images/hero-slide-2.png"}
+        bannerImage="/images/decorations-banner-bg.png"
         bannerIcon={<Flower2 className="h-6 w-6" />}
         galleryTitle="Decorations Gallery"
         bookButtonLabel="Book This Decoration"
@@ -58,36 +59,23 @@ function DecorationsContent() {
 
   return (
     <div className="space-y-4 pb-8">
-      {/* Curved Maroon Banner matching image copy 16.png */}
-      <div className="relative overflow-hidden border-b border-[#ebd9c5] min-h-[165px] sm:min-h-[200px] flex items-center bg-[#5e0619]">
-        <div className="relative z-10 w-[56%] sm:w-[46%] maroon-gradient p-4 sm:p-6 text-white rounded-r-[48px] shadow-xl border-r-2 border-amber-300/80">
-          <div className="text-amber-300">
-            <Flower2 className="h-6 w-6" />
-          </div>
-          <h1 className="mt-1 font-serif-display text-xl sm:text-2xl font-extrabold">
-            Decorations
-          </h1>
-          <p className="mt-1 text-[11px] sm:text-xs text-amber-100/90 leading-snug">
-            Elegant &amp; Memorable Wedding Decorations
-          </p>
+      {/* Grand Curved Maroon & Golden Divider Banner */}
+      <GrandCategoryBanner
+        title="Decorations"
+        subtitle="Elegant & Memorable Wedding Decorations"
+        image="/images/decorations-banner-bg.png"
+        icon={<Flower2 className="h-6 w-6" />}
+        actionButton={
           <button
             type="button"
             onClick={() => setShowAllGallery(true)}
-            className="mt-2.5 inline-flex items-center gap-1 rounded-full gold-gradient px-3.5 py-1 text-[11px] font-extrabold text-[#3b131a] shadow-sm"
+            className="inline-flex items-center gap-1 rounded-full gold-gradient px-3.5 py-1.5 text-[11px] sm:text-xs font-extrabold text-[#3b131a] shadow-md hover:brightness-105 transition"
           >
             <span>View Gallery</span>
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
-        </div>
-
-        <div className="absolute inset-y-0 right-0 w-[60%] sm:w-[64%]">
-          <img
-            src="/images/hero-slide-2.png"
-            alt="Decorations"
-            className="h-full w-full object-cover"
-          />
-        </div>
-      </div>
+        }
+      />
 
       {/* Decoration Types Title */}
       <div className="px-3 md:px-6">
