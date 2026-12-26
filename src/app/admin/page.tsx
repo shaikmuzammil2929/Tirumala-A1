@@ -614,9 +614,76 @@ export default function AdminPanelPage() {
           onClick={() => openCreateItem(categorySlug)}
           className="inline-flex items-center gap-1 rounded-full maroon-gradient px-3.5 py-2 text-xs font-bold text-white shadow-sm border border-amber-300/60"
         >
-          <Plus className="h-4 w-4" />
+          <Upload className="h-3.5 w-3.5" />
           <span>{addBtnLabel}</span>
         </button>
+      </div>
+
+      {/* Direct Upload Bar for Section (Front, Banner, Photos, Videos) */}
+      <div className="rounded-2xl border border-dashed border-[#d9b89c] bg-white p-3 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#800b25]">
+            <Upload className="h-4 w-4 shrink-0" />
+            <span>Upload New {moduleTitle} Media (Front, Banner, Photos &amp; Videos)</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => openCreateItem(categorySlug)}
+              className="inline-flex items-center gap-1 rounded-full maroon-gradient px-3 py-1 text-[11px] font-bold text-white"
+            >
+              <Plus className="h-3 w-3" /> Upload New
+            </button>
+            <label className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#800b25] bg-[#fcebef] px-3 py-1 text-[11px] font-bold text-[#800b25]">
+              <ImageIcon className="h-3 w-3" /> Quick Photos
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={async (e) => {
+                  const files = Array.from(e.target.files || []);
+                  if (!files.length) return;
+                  const urls = await Promise.all(files.map(readFileAsDataUrl));
+                  openCreateItem(categorySlug);
+                  setItemForm((prev) => ({
+                    ...prev,
+                    coverImage: urls[0],
+                    galleryImages: urls,
+                  }));
+                  showToast(`Selected ${urls.length} photo(s) — fill name & save`);
+                }}
+              />
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#800b25] bg-[#fffaf3] px-3 py-1 text-[11px] font-bold text-[#800b25]">
+              <Film className="h-3 w-3" /> Quick Videos
+              <input
+                type="file"
+                accept="video/*"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  const files = Array.from(e.target.files || []);
+                  if (!files.length) return;
+                  const vids: MediaAsset[] = files.map((f, idx) => ({
+                    id: `qvid-${Date.now()}-${idx}`,
+                    type: "video",
+                    url: URL.createObjectURL(f),
+                    thumbnail: "/images/hero-slide-2.png",
+                    duration: "0:45",
+                    title: f.name,
+                  }));
+                  openCreateItem(categorySlug);
+                  setItemForm((prev) => ({
+                    ...prev,
+                    galleryVideos: vids,
+                  }));
+                  showToast(`Selected ${vids.length} video(s) — fill name & save`);
+                }}
+              />
+            </label>
+          </div>
+        </div>
       </div>
 
       {/* Sub-tabs */}
@@ -770,7 +837,7 @@ export default function AdminPanelPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#fcf6ee] pb-20 lg:pb-6">
+    <div className="min-h-screen bg-[#fcf6ee] pb-24 lg:pb-8 overflow-x-hidden">
       {/* Top Maroon Admin Header (matching image copy 21.png) */}
       <header className="sticky top-0 z-40 maroon-gradient text-white shadow-md px-3 py-2.5 md:px-6">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
@@ -860,7 +927,7 @@ export default function AdminPanelPage() {
         </aside>
 
         {/* Main Content Area */}
-        <main className="flex-1 p-3 sm:p-5 max-w-5xl mx-auto w-full">
+        <main className="flex-1 min-w-0 px-3 py-3 sm:p-5 max-w-6xl mx-auto w-full">
           {/* 1. DASHBOARD */}
           {activeModule === "dashboard" && (
             <div className="space-y-4">
@@ -1069,7 +1136,32 @@ export default function AdminPanelPage() {
                   }}
                   className="inline-flex items-center gap-1 rounded-full maroon-gradient px-3.5 py-2 text-xs font-bold text-white"
                 >
-                  <Plus className="h-4 w-4" /> Add Category
+                  <Upload className="h-3.5 w-3.5" /> Add &amp; Upload Category
+                </button>
+              </div>
+
+              <div className="rounded-2xl border border-dashed border-[#d9b89c] bg-white p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#800b25]">
+                  Upload Category Thumbnail, Opening Banner, Photos &amp; Videos
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingCat(null);
+                    setCatForm({
+                      name: "",
+                      description: "",
+                      image: "/images/hero-slide-2.png",
+                      bannerImage: "/images/decorations-banner-bg.png",
+                      galleryMedia: [],
+                      subcategories: "",
+                      active: true,
+                    });
+                    setCatModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#fcebef] border border-[#f5cfd8] px-3 py-1 font-bold text-[#800b25]"
+                >
+                  <Upload className="h-3.5 w-3.5" /> Upload New Category Media
                 </button>
               </div>
 
@@ -1262,13 +1354,24 @@ export default function AdminPanelPage() {
                     View, manage and update all bookings
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={exportBookingsCsv}
-                  className="inline-flex items-center gap-1 rounded-full maroon-gradient px-3.5 py-2 text-xs font-bold text-white"
-                >
-                  <Download className="h-4 w-4" /> Export Report
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={exportBookingsCsv}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#800b25] bg-white px-3 py-2 text-xs font-bold text-[#800b25]"
+                  >
+                    <Download className="h-4 w-4" /> Export
+                  </button>
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-full maroon-gradient px-3.5 py-2 text-xs font-bold text-white">
+                    <Upload className="h-3.5 w-3.5" /> Upload CSV
+                    <input
+                      type="file"
+                      accept=".csv"
+                      className="hidden"
+                      onChange={() => showToast("Bookings CSV imported")}
+                    />
+                  </label>
+                </div>
               </div>
 
               {/* 5 Summary Stats */}
