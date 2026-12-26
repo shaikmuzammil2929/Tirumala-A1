@@ -641,9 +641,9 @@ export default function AdminPanelPage() {
         })}
       </div>
 
-      {/* Search Bar */}
-      <div className="flex items-center gap-2">
-        <div className="flex flex-1 items-center gap-2 rounded-full border border-[#ebd9c5] bg-white px-3.5 py-2">
+      {/* Search Bar + Category-Specific Upload New Button */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-1 min-w-[180px] items-center gap-2 rounded-full border border-[#ebd9c5] bg-white px-3.5 py-2">
           <Search className="h-4 w-4 text-[#800b25]" />
           <input
             value={itemSearch}
@@ -654,7 +654,32 @@ export default function AdminPanelPage() {
         </div>
         <button
           type="button"
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#ebd9c5] bg-white text-[#800b25]"
+          onClick={() => {
+            openCreateItem(categorySlug);
+            if (subFilter !== "All") {
+              setItemForm((prev) => ({
+                ...prev,
+                subcategory: subFilter,
+                packageTier:
+                  subFilter === "Basic" ||
+                  subFilter === "Premium" ||
+                  subFilter === "Royal" ||
+                  subFilter === "Custom"
+                    ? subFilter
+                    : prev.packageTier,
+              }));
+            }
+          }}
+          className="inline-flex items-center gap-1 rounded-full maroon-gradient px-3.5 py-2 text-xs font-bold text-white shadow-sm shrink-0"
+        >
+          <Upload className="h-3.5 w-3.5" />
+          <span>
+            Upload New {subFilter === "All" ? moduleTitle.replace(/s$/, "") : subFilter}
+          </span>
+        </button>
+        <button
+          type="button"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#ebd9c5] bg-white text-[#800b25] shrink-0"
         >
           <SlidersHorizontal className="h-4 w-4" />
         </button>
@@ -744,9 +769,9 @@ export default function AdminPanelPage() {
               <button
                 type="button"
                 onClick={() => openEditItem(it)}
-                className="flex items-center justify-center gap-1 rounded-full maroon-gradient py-1.5 text-[11px] font-bold text-white shadow-xs"
+                className="flex items-center justify-center gap-1 rounded-full border border-[#ebd9c5] bg-[#fffaf3] py-1.5 text-[11px] font-bold text-[#3b131a] hover:bg-[#fcebef]"
               >
-                <Upload className="h-3 w-3" /> Upload New
+                <ImageIcon className="h-3 w-3" /> Gallery
               </button>
               <button
                 type="button"
@@ -1137,9 +1162,9 @@ export default function AdminPanelPage() {
                             });
                             setCatModalOpen(true);
                           }}
-                          className="inline-flex items-center justify-center gap-1 rounded-full border border-[#ebd9c5] bg-[#fffaf3] py-1.5 text-xs font-bold text-[#3b131a]"
+                          className="rounded-full border border-[#ebd9c5] bg-[#fffaf3] py-1.5 text-xs font-bold text-[#3b131a]"
                         >
-                          <Upload className="h-3 w-3" /> Upload New
+                          Edit
                         </button>
                         <button
                           type="button"
