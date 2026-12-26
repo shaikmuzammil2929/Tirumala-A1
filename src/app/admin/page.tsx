@@ -614,76 +614,9 @@ export default function AdminPanelPage() {
           onClick={() => openCreateItem(categorySlug)}
           className="inline-flex items-center gap-1 rounded-full maroon-gradient px-3.5 py-2 text-xs font-bold text-white shadow-sm border border-amber-300/60"
         >
-          <Upload className="h-3.5 w-3.5" />
+          <Plus className="h-4 w-4" />
           <span>{addBtnLabel}</span>
         </button>
-      </div>
-
-      {/* Direct Upload Bar for Section (Front, Banner, Photos, Videos) */}
-      <div className="rounded-2xl border border-dashed border-[#d9b89c] bg-white p-3 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#800b25]">
-            <Upload className="h-4 w-4 shrink-0" />
-            <span>Upload New {moduleTitle} Media (Front, Banner, Photos &amp; Videos)</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => openCreateItem(categorySlug)}
-              className="inline-flex items-center gap-1 rounded-full maroon-gradient px-3 py-1 text-[11px] font-bold text-white"
-            >
-              <Plus className="h-3 w-3" /> Upload New
-            </button>
-            <label className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#800b25] bg-[#fcebef] px-3 py-1 text-[11px] font-bold text-[#800b25]">
-              <ImageIcon className="h-3 w-3" /> Quick Photos
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                className="hidden"
-                onChange={async (e) => {
-                  const files = Array.from(e.target.files || []);
-                  if (!files.length) return;
-                  const urls = await Promise.all(files.map(readFileAsDataUrl));
-                  openCreateItem(categorySlug);
-                  setItemForm((prev) => ({
-                    ...prev,
-                    coverImage: urls[0],
-                    galleryImages: urls,
-                  }));
-                  showToast(`Selected ${urls.length} photo(s) — fill name & save`);
-                }}
-              />
-            </label>
-            <label className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#800b25] bg-[#fffaf3] px-3 py-1 text-[11px] font-bold text-[#800b25]">
-              <Film className="h-3 w-3" /> Quick Videos
-              <input
-                type="file"
-                accept="video/*"
-                multiple
-                className="hidden"
-                onChange={(e) => {
-                  const files = Array.from(e.target.files || []);
-                  if (!files.length) return;
-                  const vids: MediaAsset[] = files.map((f, idx) => ({
-                    id: `qvid-${Date.now()}-${idx}`,
-                    type: "video",
-                    url: URL.createObjectURL(f),
-                    thumbnail: "/images/hero-slide-2.png",
-                    duration: "0:45",
-                    title: f.name,
-                  }));
-                  openCreateItem(categorySlug);
-                  setItemForm((prev) => ({
-                    ...prev,
-                    galleryVideos: vids,
-                  }));
-                  showToast(`Selected ${vids.length} video(s) — fill name & save`);
-                }}
-              />
-            </label>
-          </div>
-        </div>
       </div>
 
       {/* Sub-tabs */}
@@ -764,28 +697,22 @@ export default function AdminPanelPage() {
                     </h3>
                     <div className="text-[11px] font-bold text-neutral-500">{it.code}</div>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => openEditItem(it)}
-                      className="inline-flex items-center gap-1 rounded-full maroon-gradient px-2.5 py-1 text-[10px] font-bold text-white shadow-xs"
+                  <button
+                    type="button"
+                    onClick={() => handleToggleItemActive(it)}
+                    className="flex items-center gap-1.5 shrink-0"
+                  >
+                    <span
+                      className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition ${
+                        it.active ? "bg-emerald-500 justify-end" : "bg-neutral-300 justify-start"
+                      }`}
                     >
-                      <Upload className="h-3 w-3" /> Upload New
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleToggleItemActive(it)}
-                      className="flex items-center gap-1 shrink-0"
-                    >
-                      <span
-                        className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition ${
-                          it.active ? "bg-emerald-500 justify-end" : "bg-neutral-300 justify-start"
-                        }`}
-                      >
-                        <span className="h-4 w-4 rounded-full bg-white shadow" />
-                      </span>
-                    </button>
-                  </div>
+                      <span className="h-4 w-4 rounded-full bg-white shadow" />
+                    </span>
+                    <span className="text-[11px] font-bold text-neutral-700">
+                      {it.active ? "Active" : "Off"}
+                    </span>
+                  </button>
                 </div>
 
                 <p className="mt-1 text-xs text-neutral-600 line-clamp-2">{it.description}</p>
@@ -817,9 +744,9 @@ export default function AdminPanelPage() {
               <button
                 type="button"
                 onClick={() => openEditItem(it)}
-                className="flex items-center justify-center gap-1 rounded-full border border-[#ebd9c5] bg-[#fffaf3] py-1.5 text-[11px] font-bold text-[#3b131a] hover:bg-[#fcebef]"
+                className="flex items-center justify-center gap-1 rounded-full maroon-gradient py-1.5 text-[11px] font-bold text-white shadow-xs"
               >
-                <ImageIcon className="h-3 w-3" /> Gallery
+                <Upload className="h-3 w-3" /> Upload New
               </button>
               <button
                 type="button"
@@ -1142,32 +1069,7 @@ export default function AdminPanelPage() {
                   }}
                   className="inline-flex items-center gap-1 rounded-full maroon-gradient px-3.5 py-2 text-xs font-bold text-white"
                 >
-                  <Upload className="h-3.5 w-3.5" /> Add &amp; Upload Category
-                </button>
-              </div>
-
-              <div className="rounded-2xl border border-dashed border-[#d9b89c] bg-white p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-[#800b25]">
-                  Upload Category Thumbnail, Opening Banner, Photos &amp; Videos
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingCat(null);
-                    setCatForm({
-                      name: "",
-                      description: "",
-                      image: "/images/hero-slide-2.png",
-                      bannerImage: "/images/decorations-banner-bg.png",
-                      galleryMedia: [],
-                      subcategories: "",
-                      active: true,
-                    });
-                    setCatModalOpen(true);
-                  }}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#fcebef] border border-[#f5cfd8] px-3 py-1 font-bold text-[#800b25]"
-                >
-                  <Upload className="h-3.5 w-3.5" /> Upload New Category Media
+                  <Plus className="h-4 w-4" /> Add Category
                 </button>
               </div>
 
@@ -1200,30 +1102,9 @@ export default function AdminPanelPage() {
                             <h3 className="font-serif-display text-base font-extrabold text-[#800b25]">
                               {cat.name}
                             </h3>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setEditingCat(cat);
-                                  setCatForm({
-                                    name: cat.name,
-                                    description: cat.description,
-                                    image: cat.image,
-                                    bannerImage: cat.bannerImage || cat.image,
-                                    galleryMedia: cat.galleryMedia || [],
-                                    subcategories: cat.subcategories.join(", "),
-                                    active: cat.active,
-                                  });
-                                  setCatModalOpen(true);
-                                }}
-                                className="inline-flex items-center gap-1 rounded-full maroon-gradient px-2.5 py-0.5 text-[10px] font-bold text-white"
-                              >
-                                <Upload className="h-3 w-3" /> Upload New
-                              </button>
-                              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                                {cat.active ? "Active" : "Inactive"}
-                              </span>
-                            </div>
+                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                              {cat.active ? "Active" : "Inactive"}
+                            </span>
                           </div>
                           <p className="text-xs text-neutral-600 mt-0.5">{cat.description}</p>
                           <div className="mt-2 grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold text-[#3b131a]">
@@ -1256,9 +1137,9 @@ export default function AdminPanelPage() {
                             });
                             setCatModalOpen(true);
                           }}
-                          className="rounded-full border border-[#ebd9c5] bg-[#fffaf3] py-1.5 text-xs font-bold text-[#3b131a]"
+                          className="inline-flex items-center justify-center gap-1 rounded-full border border-[#ebd9c5] bg-[#fffaf3] py-1.5 text-xs font-bold text-[#3b131a]"
                         >
-                          Edit
+                          <Upload className="h-3 w-3" /> Upload New
                         </button>
                         <button
                           type="button"
