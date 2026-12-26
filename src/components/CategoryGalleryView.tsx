@@ -1,10 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
 import {
-  Calendar,
-  ChevronRight,
   Film,
   Heart,
   Image as ImageIcon,
@@ -65,8 +62,6 @@ export function CategoryGalleryView({
     if (mediaFilter === "all") return allMedia;
     return allMedia.filter((m) => m.type === mediaFilter);
   }, [allMedia, mediaFilter]);
-
-  const targetBookItem = selectedItem || items[0];
 
   return (
     <div className="space-y-4 pb-8">
@@ -192,20 +187,6 @@ export function CategoryGalleryView({
           );
         })}
       </div>
-
-      {/* Single Book CTA Button above footer */}
-      {targetBookItem && targetBookItem.bookingEnabled !== false && (
-        <div className="px-3 md:px-6 pt-1">
-          <Link
-            href={`/book/${targetBookItem.id}`}
-            className="flex w-full items-center justify-center gap-2 rounded-full maroon-gradient py-3.5 text-sm sm:text-base font-extrabold text-white shadow-lg hover:opacity-95 transition"
-          >
-            <Calendar className="h-5 w-5 text-amber-200" />
-            <span>{bookButtonLabel}</span>
-            <ChevronRight className="h-5 w-5" />
-          </Link>
-        </div>
-      )}
 
       {/* Fullscreen Lightbox */}
       {lightbox && (

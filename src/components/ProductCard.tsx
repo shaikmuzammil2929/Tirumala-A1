@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarCheck, Heart, Star } from "lucide-react";
+import { Heart, Image as ImageIcon, ChevronRight, Star } from "lucide-react";
 import { CatalogItem } from "@/lib/types";
 import { useApp } from "@/context/AppContext";
 
@@ -96,20 +96,15 @@ export function ProductCard({
           )}
         </div>
 
-        {/* Actions */}
-        <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+        {/* Action: View Gallery only (no Book Now) */}
+        <div className="mt-2.5">
           <Link
             href={detailHref}
-            className="flex items-center justify-center rounded-full bg-[#fcebef] px-2 py-1.5 text-[11px] font-bold text-[#8b0c28] border border-[#f5cfd8] transition hover:bg-[#f9dce3]"
+            className="flex w-full items-center justify-center gap-1 rounded-full maroon-gradient px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition hover:opacity-95"
           >
-            View Details
-          </Link>
-          <Link
-            href={`/book/${item.id}`}
-            className="flex items-center justify-center gap-1 rounded-full maroon-gradient px-2 py-1.5 text-[11px] font-bold text-white shadow-sm transition hover:opacity-95"
-          >
-            <CalendarCheck className="h-3 w-3 shrink-0" />
-            <span>Book Now</span>
+            <ImageIcon className="h-3.5 w-3.5 shrink-0" />
+            <span>View Gallery</span>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0" />
           </Link>
         </div>
       </div>

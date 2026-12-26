@@ -37,9 +37,6 @@ export default function HomePage() {
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .slice(0, 4);
 
-  const featuredPackages = items.filter(
-    (i) => i.active && i.categorySlug === "packages" && i.featured
-  );
   const popularDecorations = items
     .filter((i) => i.active && i.categorySlug === "decorations")
     .slice(0, 4);
@@ -158,32 +155,25 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 4. Featured Wedding Packages */}
-      {settings.showFeaturedPackages && (
-        <section className="px-3 md:px-6">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <div className="flex flex-1 items-center gap-2">
-              <div className="h-[1px] w-6 sm:flex-1 bg-gradient-to-r from-transparent to-[#d49b27]" />
-              <h2 className="font-serif-display text-lg sm:text-xl font-extrabold text-[#800b25]">
-                Featured Wedding Packages
-              </h2>
-              <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#d49b27]" />
-            </div>
-            <Link
-              href="/packages"
-              className="text-xs font-bold text-[#800b25] hover:underline shrink-0"
-            >
-              View All →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
-            {featuredPackages.map((pkg) => (
-              <ProductCard key={pkg.id} item={pkg} showRating={false} compact />
-            ))}
-          </div>
-        </section>
-      )}
+      {/* 4. Popular Decorations (right after Shop by Category) */}
+      <section className="px-3 md:px-6">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-serif-display text-lg sm:text-xl font-extrabold text-[#800b25]">
+            Popular Decorations
+          </h2>
+          <Link
+            href="/decorations"
+            className="text-xs font-bold text-[#800b25] hover:underline"
+          >
+            Explore All →
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          {popularDecorations.map((item) => (
+            <ProductCard key={item.id} item={item} showRating />
+          ))}
+        </div>
+      </section>
 
       {/* 5. Custom Wedding Packages CTA Banner */}
       {settings.showCustomQuote && (
@@ -211,26 +201,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
-      {/* 6. Popular Decoration Designs */}
-      <section className="px-3 md:px-6">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-serif-display text-lg sm:text-xl font-extrabold text-[#800b25]">
-            Popular Decorations
-          </h2>
-          <Link
-            href="/decorations"
-            className="text-xs font-bold text-[#800b25] hover:underline"
-          >
-            Explore All →
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-          {popularDecorations.map((item) => (
-            <ProductCard key={item.id} item={item} showRating />
-          ))}
-        </div>
-      </section>
 
       {/* 7. Gallery Strip */}
       <section className="px-3 md:px-6">
