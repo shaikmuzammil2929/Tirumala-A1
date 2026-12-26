@@ -764,22 +764,28 @@ export default function AdminPanelPage() {
                     </h3>
                     <div className="text-[11px] font-bold text-neutral-500">{it.code}</div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleToggleItemActive(it)}
-                    className="flex items-center gap-1.5 shrink-0"
-                  >
-                    <span
-                      className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition ${
-                        it.active ? "bg-emerald-500 justify-end" : "bg-neutral-300 justify-start"
-                      }`}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => openEditItem(it)}
+                      className="inline-flex items-center gap-1 rounded-full maroon-gradient px-2.5 py-1 text-[10px] font-bold text-white shadow-xs"
                     >
-                      <span className="h-4 w-4 rounded-full bg-white shadow" />
-                    </span>
-                    <span className="text-[11px] font-bold text-neutral-700">
-                      {it.active ? "Active" : "Off"}
-                    </span>
-                  </button>
+                      <Upload className="h-3 w-3" /> Upload New
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleItemActive(it)}
+                      className="flex items-center gap-1 shrink-0"
+                    >
+                      <span
+                        className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition ${
+                          it.active ? "bg-emerald-500 justify-end" : "bg-neutral-300 justify-start"
+                        }`}
+                      >
+                        <span className="h-4 w-4 rounded-full bg-white shadow" />
+                      </span>
+                    </button>
+                  </div>
                 </div>
 
                 <p className="mt-1 text-xs text-neutral-600 line-clamp-2">{it.description}</p>
@@ -1194,9 +1200,30 @@ export default function AdminPanelPage() {
                             <h3 className="font-serif-display text-base font-extrabold text-[#800b25]">
                               {cat.name}
                             </h3>
-                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                              {cat.active ? "Active" : "Inactive"}
-                            </span>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingCat(cat);
+                                  setCatForm({
+                                    name: cat.name,
+                                    description: cat.description,
+                                    image: cat.image,
+                                    bannerImage: cat.bannerImage || cat.image,
+                                    galleryMedia: cat.galleryMedia || [],
+                                    subcategories: cat.subcategories.join(", "),
+                                    active: cat.active,
+                                  });
+                                  setCatModalOpen(true);
+                                }}
+                                className="inline-flex items-center gap-1 rounded-full maroon-gradient px-2.5 py-0.5 text-[10px] font-bold text-white"
+                              >
+                                <Upload className="h-3 w-3" /> Upload New
+                              </button>
+                              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                                {cat.active ? "Active" : "Inactive"}
+                              </span>
+                            </div>
                           </div>
                           <p className="text-xs text-neutral-600 mt-0.5">{cat.description}</p>
                           <div className="mt-2 grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold text-[#3b131a]">
@@ -2017,19 +2044,25 @@ export default function AdminPanelPage() {
 
       {/* Create / Edit Item & Package Modal */}
       {itemModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4">
           <form
             onSubmit={handleSaveItem}
-            className="w-full max-w-lg rounded-3xl bg-[#fffaf3] border border-[#ebd9c5] p-5 shadow-2xl space-y-3 text-xs max-h-[90vh] overflow-y-auto"
+            className="flex w-full max-w-lg flex-col rounded-3xl bg-[#fffaf3] border border-[#ebd9c5] shadow-2xl max-h-[82dvh] overflow-hidden text-xs"
           >
-            <div className="flex items-center justify-between border-b border-[#ebd9c5] pb-2">
+            <div className="shrink-0 flex items-center justify-between border-b border-[#ebd9c5] bg-[#fffaf3] px-4 py-3">
               <h3 className="font-serif-display text-base font-extrabold text-[#800b25]">
                 {editingItem ? `Edit ${editingItem.name}` : `Create ${itemForm.categorySlug}`}
               </h3>
-              <button type="button" onClick={() => setItemModalOpen(false)}>
+              <button
+                type="button"
+                onClick={() => setItemModalOpen(false)}
+                className="rounded-full p-1 hover:bg-[#fcebef]"
+              >
                 <X className="h-5 w-5 text-[#800b25]" />
               </button>
             </div>
+
+            <div className="flex-1 overflow-y-auto p-4 space-y-3">
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
@@ -2383,32 +2416,41 @@ export default function AdminPanelPage() {
                 Active
               </label>
             </div>
+            </div>
 
-            <button
-              type="submit"
-              className="w-full rounded-full maroon-gradient py-2.5 text-sm font-bold text-white"
-            >
-              Save
-            </button>
+            <div className="shrink-0 border-t border-[#ebd9c5] bg-[#fffaf3] px-4 py-3">
+              <button
+                type="submit"
+                className="w-full rounded-full maroon-gradient py-2.5 text-sm font-bold text-white shadow-sm"
+              >
+                Save
+              </button>
+            </div>
           </form>
         </div>
       )}
 
       {/* Category Modal */}
       {catModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4">
           <form
             onSubmit={handleSaveCategory}
-            className="w-full max-w-lg rounded-3xl bg-[#fffaf3] border border-[#ebd9c5] p-5 shadow-2xl space-y-3 text-xs max-h-[90vh] overflow-y-auto"
+            className="flex w-full max-w-lg flex-col rounded-3xl bg-[#fffaf3] border border-[#ebd9c5] shadow-2xl max-h-[82dvh] overflow-hidden text-xs"
           >
-            <div className="flex items-center justify-between border-b border-[#ebd9c5] pb-2">
+            <div className="shrink-0 flex items-center justify-between border-b border-[#ebd9c5] bg-[#fffaf3] px-4 py-3">
               <h3 className="font-serif-display text-base font-extrabold text-[#800b25]">
                 {editingCat ? "Edit Category" : "Add Category"}
               </h3>
-              <button type="button" onClick={() => setCatModalOpen(false)}>
+              <button
+                type="button"
+                onClick={() => setCatModalOpen(false)}
+                className="rounded-full p-1 hover:bg-[#fcebef]"
+              >
                 <X className="h-5 w-5 text-[#800b25]" />
               </button>
             </div>
+
+            <div className="flex-1 overflow-y-auto p-4 space-y-3">
             <div>
               <label className="font-bold">Category Name</label>
               <input
@@ -2578,12 +2620,16 @@ export default function AdminPanelPage() {
                 className="mt-1 w-full rounded-xl border border-[#ebd9c5] bg-white px-3 py-2"
               />
             </div>
-            <button
-              type="submit"
-              className="w-full rounded-full maroon-gradient py-2.5 text-sm font-bold text-white"
-            >
-              Save Category
-            </button>
+            </div>
+
+            <div className="shrink-0 border-t border-[#ebd9c5] bg-[#fffaf3] px-4 py-3">
+              <button
+                type="submit"
+                className="w-full rounded-full maroon-gradient py-2.5 text-sm font-bold text-white shadow-sm"
+              >
+                Save Category
+              </button>
+            </div>
           </form>
         </div>
       )}
