@@ -20,6 +20,7 @@ export async function POST(req: NextRequest) {
     reviewCount: 12,
     description: body.description || "Curated Tirumala A1 wedding service.",
     images: body.images?.length ? body.images : ["/images/hero-slide-2.png"],
+    bannerImage: body.bannerImage || body.images?.[0] || "/images/hero-slide-2.png",
     media: body.media?.length
       ? body.media
       : [

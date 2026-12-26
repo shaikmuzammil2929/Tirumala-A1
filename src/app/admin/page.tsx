@@ -44,8 +44,18 @@ import {
   CatalogItem,
   Category,
   CategorySlug,
+  MediaAsset,
 } from "@/lib/types";
 import { CategoryIcon } from "@/components/CategoryIcon";
+
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.readAsDataURL(file);
+  });
+}
 
 type AdminModule =
   | "dashboard"
@@ -122,6 +132,12 @@ export default function AdminPanelPage() {
     packageTier: "Basic" as "Basic" | "Premium" | "Royal" | "Custom",
     description: "",
     coverImage: "/images/hero-slide-2.png",
+    bannerImage: "/images/decorations-banner-bg.png",
+    galleryImages: [] as string[],
+    galleryVideos: [] as MediaAsset[],
+    videoThumb: "/images/hero-slide-2.png",
+    videoUrlInput: "",
+    videoDurationInput: "0:45",
     includedServiceKeys: ["Decorations", "Mandap Designs", "Catering"] as string[],
     bookingEnabled: true,
     featured: false,
@@ -134,6 +150,8 @@ export default function AdminPanelPage() {
     name: "",
     description: "",
     image: "/images/hero-slide-2.png",
+    bannerImage: "/images/decorations-banner-bg.png",
+    galleryMedia: [] as MediaAsset[],
     subcategories: "",
     active: true,
   });
@@ -185,6 +203,14 @@ export default function AdminPanelPage() {
         : categorySlug === "photography"
         ? "PHO"
         : "PKG";
+    const defaultBanner =
+      categorySlug === "decorations"
+        ? "/images/decorations-banner-bg.png"
+        : categorySlug === "mandap-designs"
+        ? "/images/mandap-banner-bg.png"
+        : categorySlug === "photography"
+        ? "/images/photography-banner-bg.png"
+        : "/images/hero-slide-3.png";
     setItemForm({
       name: "",
       code: `${prefix}-00${items.filter((i) => i.categorySlug === categorySlug).length + 1}`,
@@ -200,6 +226,12 @@ export default function AdminPanelPage() {
       packageTier: "Basic",
       description: "",
       coverImage: "/images/hero-slide-2.png",
+      bannerImage: defaultBanner,
+      galleryImages: ["/images/hero-slide-2.png"],
+      galleryVideos: [],
+      videoThumb: "/images/hero-slide-2.png",
+      videoUrlInput: "",
+      videoDurationInput: "0:45",
       includedServiceKeys: ["Decorations", "Mandap Designs", "Catering"],
       bookingEnabled: true,
       featured: false,
@@ -210,6 +242,9 @@ export default function AdminPanelPage() {
 
   const openEditItem = (it: CatalogItem) => {
     setEditingItem(it);
+    const existingPhotos =
+      it.media?.filter((m) => m.type === "photo").map((m) => m.url) || it.images || [];
+    const existingVideos = it.media?.filter((m) => m.type === "video") || [];
     setItemForm({
       name: it.name,
       code: it.code,
@@ -218,6 +253,12 @@ export default function AdminPanelPage() {
       packageTier: it.packageTier || "Basic",
       description: it.description,
       coverImage: it.images[0] || "/images/hero-slide-2.png",
+      bannerImage: it.bannerImage || it.images[0] || "/images/hero-slide-2.png",
+      galleryImages: existingPhotos,
+      galleryVideos: existingVideos,
+      videoThumb: it.images[0] || "/images/hero-slide-2.png",
+      videoUrlInput: "",
+      videoDurationInput: "0:45",
       includedServiceKeys: it.includedServiceKeys || ["Decorations", "Mandap Designs"],
       bookingEnabled: it.bookingEnabled,
       featured: it.featured,
@@ -248,6 +289,17 @@ export default function AdminPanelPage() {
       label: k,
     }));
 
+    const combinedImages = Array.from(
+      new Set([itemForm.coverImage, ...itemForm.galleryImages].filter(Boolean))
+    );
+    const photoAssets: MediaAsset[] = combinedImages.map((url, idx) => ({
+      id: `ph-${Date.now()}-${idx}`,
+      type: "photo",
+      url,
+      title: `${itemForm.name} Photo ${idx + 1}`,
+    }));
+    const combinedMedia: MediaAsset[] = [...photoAssets, ...itemForm.galleryVideos];
+
     if (editingItem) {
       const updatedPayload = {
         ...editingItem,
@@ -257,7 +309,9 @@ export default function AdminPanelPage() {
         subcategory: itemForm.subcategory,
         packageTier: itemForm.categorySlug === "packages" ? itemForm.packageTier : undefined,
         description: itemForm.description,
-        images: [itemForm.coverImage, ...editingItem.images.slice(1)],
+        images: combinedImages,
+        bannerImage: itemForm.bannerImage,
+        media: combinedMedia,
         includes: itemForm.categorySlug === "packages" ? includesMapped : editingItem.includes,
         includedServiceKeys: itemForm.includedServiceKeys,
         bookingEnabled: itemForm.bookingEnabled,
@@ -286,7 +340,9 @@ export default function AdminPanelPage() {
               : itemForm.categorySlug === "photography"
               ? "photography"
               : "decoration",
-          images: [itemForm.coverImage],
+          images: combinedImages,
+          bannerImage: itemForm.bannerImage,
+          media: combinedMedia,
           includes: includesMapped,
         }),
       });
@@ -334,6 +390,8 @@ export default function AdminPanelPage() {
 
   const handleSaveCategory = async (e: React.FormEvent) => {
     e.preventDefault();
+    const extraPhotos = catForm.galleryMedia.filter((m) => m.type === "photo").length;
+    const extraVideos = catForm.galleryMedia.filter((m) => m.type === "video").length;
     let nextCats: Category[];
     if (editingCat) {
       nextCats = categories.map((c) =>
@@ -344,6 +402,10 @@ export default function AdminPanelPage() {
               shortName: catForm.name,
               description: catForm.description,
               image: catForm.image,
+              bannerImage: catForm.bannerImage,
+              galleryMedia: catForm.galleryMedia,
+              photoCount: extraPhotos > 0 ? extraPhotos : c.photoCount,
+              videoCount: extraVideos > 0 ? extraVideos : c.videoCount,
               subcategories: catForm.subcategories
                 .split(",")
                 .map((s) => s.trim())
@@ -364,13 +426,15 @@ export default function AdminPanelPage() {
           description: catForm.description,
           features: catForm.description,
           image: catForm.image,
+          bannerImage: catForm.bannerImage,
+          galleryMedia: catForm.galleryMedia,
           iconName: "Layers",
           subcategories: catForm.subcategories
             .split(",")
             .map((s) => s.trim())
             .filter(Boolean),
-          photoCount: 0,
-          videoCount: 0,
+          photoCount: extraPhotos,
+          videoCount: extraVideos,
           active: catForm.active,
           displayOrder: categories.length + 1,
         },
@@ -909,7 +973,7 @@ export default function AdminPanelPage() {
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {[
-                    { label: "Add\nCategory", onClick: () => { setEditingCat(null); setCatForm({ name: "", description: "", image: "/images/hero-slide-2.png", subcategories: "", active: true }); setCatModalOpen(true); }, icon: Plus },
+                    { label: "Add\nCategory", onClick: () => { setEditingCat(null); setCatForm({ name: "", description: "", image: "/images/hero-slide-2.png", bannerImage: "/images/decorations-banner-bg.png", galleryMedia: [], subcategories: "", active: true }); setCatModalOpen(true); }, icon: Plus },
                     { label: "Add\nDecoration", onClick: () => openCreateItem("decorations"), icon: Flower2 },
                     { label: "Add\nMandap", onClick: () => openCreateItem("mandap-designs"), icon: Crown },
                     { label: "Add\nPackage", onClick: () => openCreateItem("packages"), icon: Layers },
@@ -996,6 +1060,8 @@ export default function AdminPanelPage() {
                       name: "",
                       description: "",
                       image: "/images/hero-slide-2.png",
+                      bannerImage: "/images/decorations-banner-bg.png",
+                      galleryMedia: [],
                       subcategories: "",
                       active: true,
                     });
@@ -1064,6 +1130,8 @@ export default function AdminPanelPage() {
                               name: cat.name,
                               description: cat.description,
                               image: cat.image,
+                              bannerImage: cat.bannerImage || cat.image,
+                              galleryMedia: cat.galleryMedia || [],
                               subcategories: cat.subcategories.join(", "),
                               active: cat.active,
                             });
@@ -1541,15 +1609,42 @@ export default function AdminPanelPage() {
                   + Add New Banner
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#d9b89c] bg-[#fffaf3] p-4 text-center">
-                    <Upload className="h-6 w-6 text-[#800b25]" />
-                    <div className="mt-1 font-bold text-[#800b25]">Banner Image Path / URL</div>
+                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#d9b89c] bg-[#fffaf3] p-4 text-center hover:border-[#800b25] transition">
+                    {bannerImg ? (
+                      <img
+                        src={bannerImg}
+                        alt="Banner Preview"
+                        className="mb-2 h-20 w-full rounded-xl object-cover border border-[#ebd9c5]"
+                      />
+                    ) : (
+                      <Upload className="h-6 w-6 text-[#800b25]" />
+                    )}
+                    <div className="font-bold text-[#800b25]">
+                      Upload Banner Image (Click to Choose)
+                    </div>
+                    <div className="text-[10px] text-neutral-500">
+                      JPG, PNG, WebP · Recommended 1920 × 700 px
+                    </div>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const dataUrl = await readFileAsDataUrl(file);
+                        setBannerImg(dataUrl);
+                        showToast("Banner image selected");
+                      }}
+                    />
                     <input
                       value={bannerImg}
                       onChange={(e) => setBannerImg(e.target.value)}
+                      onClick={(e) => e.stopPropagation()}
+                      placeholder="Or paste image URL"
                       className="mt-2 w-full rounded-xl border border-[#ebd9c5] bg-white px-2.5 py-1.5 text-xs"
                     />
-                  </div>
+                  </label>
                   <div className="space-y-2.5">
                     <div>
                       <label className="font-bold">Banner Title</label>
@@ -1912,13 +2007,238 @@ export default function AdminPanelPage() {
               </div>
             )}
 
-            <div>
-              <label className="font-bold">Cover Image Path / URL</label>
-              <input
-                value={itemForm.coverImage}
-                onChange={(e) => setItemForm({ ...itemForm, coverImage: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#ebd9c5] bg-white px-3 py-2"
-              />
+            {/* Front / Cover Image Upload & Banner Image Upload */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="rounded-2xl border border-[#ebd9c5] bg-white p-3 space-y-2">
+                <label className="font-bold text-[#800b25] block">
+                  Front / Cover Image
+                </label>
+                {itemForm.coverImage && (
+                  <img
+                    src={itemForm.coverImage}
+                    alt="Cover preview"
+                    className="h-24 w-full rounded-xl object-cover border border-[#ebd9c5]"
+                  />
+                )}
+                <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#800b25] bg-[#fcebef]/60 py-2 font-bold text-[#800b25] hover:bg-[#fcebef]">
+                  <Upload className="h-4 w-4" />
+                  <span>Upload Front Image</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const url = await readFileAsDataUrl(file);
+                      setItemForm((prev) => ({ ...prev, coverImage: url }));
+                      showToast("Front cover image uploaded");
+                    }}
+                  />
+                </label>
+                <input
+                  value={itemForm.coverImage}
+                  onChange={(e) => setItemForm({ ...itemForm, coverImage: e.target.value })}
+                  placeholder="Or paste image URL"
+                  className="w-full rounded-xl border border-[#ebd9c5] px-2.5 py-1.5 text-[11px]"
+                />
+              </div>
+
+              <div className="rounded-2xl border border-[#ebd9c5] bg-white p-3 space-y-2">
+                <label className="font-bold text-[#800b25] block">
+                  Banner Image (Header Background)
+                </label>
+                {itemForm.bannerImage && (
+                  <img
+                    src={itemForm.bannerImage}
+                    alt="Banner preview"
+                    className="h-24 w-full rounded-xl object-cover border border-[#ebd9c5]"
+                  />
+                )}
+                <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#800b25] bg-[#fcebef]/60 py-2 font-bold text-[#800b25] hover:bg-[#fcebef]">
+                  <Upload className="h-4 w-4" />
+                  <span>Upload Banner Image</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const url = await readFileAsDataUrl(file);
+                      setItemForm((prev) => ({ ...prev, bannerImage: url }));
+                      showToast("Banner image uploaded");
+                    }}
+                  />
+                </label>
+                <input
+                  value={itemForm.bannerImage}
+                  onChange={(e) => setItemForm({ ...itemForm, bannerImage: e.target.value })}
+                  placeholder="Or paste banner URL"
+                  className="w-full rounded-xl border border-[#ebd9c5] px-2.5 py-1.5 text-[11px]"
+                />
+              </div>
+            </div>
+
+            {/* Multiple Gallery Photos Upload */}
+            <div className="rounded-2xl border border-[#ebd9c5] bg-white p-3 space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="font-bold text-[#800b25]">
+                  Gallery Images ({itemForm.galleryImages.length})
+                </label>
+                <label className="inline-flex cursor-pointer items-center gap-1 rounded-full maroon-gradient px-3 py-1 text-[11px] font-bold text-white">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>+ Upload Photos</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={async (e) => {
+                      const files = Array.from(e.target.files || []);
+                      if (!files.length) return;
+                      const urls = await Promise.all(files.map(readFileAsDataUrl));
+                      setItemForm((prev) => ({
+                        ...prev,
+                        galleryImages: [...prev.galleryImages, ...urls],
+                      }));
+                      showToast(`Added ${urls.length} gallery photo(s)`);
+                    }}
+                  />
+                </label>
+              </div>
+              {itemForm.galleryImages.length > 0 && (
+                <div className="grid grid-cols-4 gap-2">
+                  {itemForm.galleryImages.map((imgUrl, idx) => (
+                    <div key={idx} className="relative aspect-square overflow-hidden rounded-xl border border-[#ebd9c5]">
+                      <img src={imgUrl} alt="" className="h-full w-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setItemForm((prev) => ({
+                            ...prev,
+                            galleryImages: prev.galleryImages.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/70 text-white"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Multiple Gallery Videos Upload */}
+            <div className="rounded-2xl border border-[#ebd9c5] bg-white p-3 space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="font-bold text-[#800b25]">
+                  Gallery Videos ({itemForm.galleryVideos.length})
+                </label>
+                <label className="inline-flex cursor-pointer items-center gap-1 rounded-full maroon-gradient px-3 py-1 text-[11px] font-bold text-white">
+                  <Film className="h-3.5 w-3.5" />
+                  <span>+ Upload Videos</span>
+                  <input
+                    type="file"
+                    accept="video/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      const files = Array.from(e.target.files || []);
+                      if (!files.length) return;
+                      const added: MediaAsset[] = files.map((file, idx) => ({
+                        id: `vid-${Date.now()}-${idx}`,
+                        type: "video",
+                        url: URL.createObjectURL(file),
+                        thumbnail: itemForm.videoThumb || itemForm.coverImage,
+                        duration: itemForm.videoDurationInput || "0:45",
+                        title: file.name,
+                      }));
+                      setItemForm((prev) => ({
+                        ...prev,
+                        galleryVideos: [...prev.galleryVideos, ...added],
+                      }));
+                      showToast(`Added ${added.length} video(s)`);
+                    }}
+                  />
+                </label>
+              </div>
+
+              <div className="flex gap-2">
+                <input
+                  value={itemForm.videoUrlInput}
+                  onChange={(e) => setItemForm({ ...itemForm, videoUrlInput: e.target.value })}
+                  placeholder="Or paste Video URL (MP4 / YouTube)"
+                  className="flex-1 rounded-xl border border-[#ebd9c5] px-2.5 py-1.5 text-[11px]"
+                />
+                <input
+                  value={itemForm.videoDurationInput}
+                  onChange={(e) => setItemForm({ ...itemForm, videoDurationInput: e.target.value })}
+                  placeholder="0:45"
+                  className="w-16 rounded-xl border border-[#ebd9c5] px-2 py-1.5 text-[11px] text-center"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!itemForm.videoUrlInput.trim()) return;
+                    setItemForm((prev) => ({
+                      ...prev,
+                      galleryVideos: [
+                        ...prev.galleryVideos,
+                        {
+                          id: `vid-${Date.now()}`,
+                          type: "video",
+                          url: prev.videoUrlInput.trim(),
+                          thumbnail: prev.videoThumb || prev.coverImage,
+                          duration: prev.videoDurationInput || "0:45",
+                          title: `${prev.name || "Gallery"} Video`,
+                        },
+                      ],
+                      videoUrlInput: "",
+                    }));
+                    showToast("Video added to gallery");
+                  }}
+                  className="rounded-xl bg-[#fcebef] px-3 py-1.5 font-bold text-[#800b25] border border-[#f5cfd8]"
+                >
+                  Add
+                </button>
+              </div>
+
+              {itemForm.galleryVideos.length > 0 && (
+                <div className="space-y-1.5">
+                  {itemForm.galleryVideos.map((vid, idx) => (
+                    <div
+                      key={vid.id}
+                      className="flex items-center justify-between rounded-xl bg-[#fffaf3] p-2 border border-[#f2e2cf]"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <img
+                          src={vid.thumbnail || itemForm.coverImage}
+                          alt=""
+                          className="h-9 w-12 rounded-lg object-cover shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <div className="font-bold truncate">{vid.title || "Video"}</div>
+                          <div className="text-[10px] text-neutral-500">{vid.duration || "0:45"}</div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setItemForm((prev) => ({
+                            ...prev,
+                            galleryVideos: prev.galleryVideos.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        className="rounded-lg p-1 text-red-600 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div>
@@ -1976,7 +2296,7 @@ export default function AdminPanelPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <form
             onSubmit={handleSaveCategory}
-            className="w-full max-w-md rounded-3xl bg-[#fffaf3] border border-[#ebd9c5] p-5 shadow-2xl space-y-3 text-xs"
+            className="w-full max-w-lg rounded-3xl bg-[#fffaf3] border border-[#ebd9c5] p-5 shadow-2xl space-y-3 text-xs max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between border-b border-[#ebd9c5] pb-2">
               <h3 className="font-serif-display text-base font-extrabold text-[#800b25]">
@@ -1995,6 +2315,149 @@ export default function AdminPanelPage() {
                 className="mt-1 w-full rounded-xl border border-[#ebd9c5] bg-white px-3 py-2"
               />
             </div>
+
+            {/* Category Thumbnail & Opening Banner Upload */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="rounded-2xl border border-[#ebd9c5] bg-white p-2.5 space-y-2">
+                <label className="font-bold text-[#800b25] block">Category Thumbnail Image</label>
+                {catForm.image && (
+                  <img
+                    src={catForm.image}
+                    alt="Category thumbnail"
+                    className="h-20 w-full rounded-xl object-cover border border-[#ebd9c5]"
+                  />
+                )}
+                <label className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border border-dashed border-[#800b25] bg-[#fcebef]/60 py-1.5 font-bold text-[#800b25]">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>Upload Image</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const url = await readFileAsDataUrl(file);
+                      setCatForm((prev) => ({ ...prev, image: url }));
+                      showToast("Category thumbnail uploaded");
+                    }}
+                  />
+                </label>
+              </div>
+
+              <div className="rounded-2xl border border-[#ebd9c5] bg-white p-2.5 space-y-2">
+                <label className="font-bold text-[#800b25] block">Category Opening Banner</label>
+                {catForm.bannerImage && (
+                  <img
+                    src={catForm.bannerImage}
+                    alt="Category banner"
+                    className="h-20 w-full rounded-xl object-cover border border-[#ebd9c5]"
+                  />
+                )}
+                <label className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border border-dashed border-[#800b25] bg-[#fcebef]/60 py-1.5 font-bold text-[#800b25]">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>Upload Banner</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const url = await readFileAsDataUrl(file);
+                      setCatForm((prev) => ({ ...prev, bannerImage: url }));
+                      showToast("Category banner uploaded");
+                    }}
+                  />
+                </label>
+              </div>
+            </div>
+
+            {/* Category Photos & Videos Upload */}
+            <div className="rounded-2xl border border-[#ebd9c5] bg-white p-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold text-[#800b25]">
+                  Category Media ({catForm.galleryMedia.length} items)
+                </span>
+                <div className="flex gap-1.5">
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-full maroon-gradient px-3 py-1 text-[10px] font-bold text-white">
+                    <Upload className="h-3 w-3" />
+                    <span>+ Photos</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={async (e) => {
+                        const files = Array.from(e.target.files || []);
+                        if (!files.length) return;
+                        const urls = await Promise.all(files.map(readFileAsDataUrl));
+                        const added: MediaAsset[] = urls.map((url, idx) => ({
+                          id: `cph-${Date.now()}-${idx}`,
+                          type: "photo",
+                          url,
+                          title: files[idx]?.name,
+                        }));
+                        setCatForm((prev) => ({
+                          ...prev,
+                          galleryMedia: [...prev.galleryMedia, ...added],
+                        }));
+                        showToast(`Added ${added.length} category photo(s)`);
+                      }}
+                    />
+                  </label>
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#800b25] bg-[#fcebef] px-3 py-1 text-[10px] font-bold text-[#800b25]">
+                    <Film className="h-3 w-3" />
+                    <span>+ Videos</span>
+                    <input
+                      type="file"
+                      accept="video/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        const files = Array.from(e.target.files || []);
+                        if (!files.length) return;
+                        const added: MediaAsset[] = files.map((file, idx) => ({
+                          id: `cvid-${Date.now()}-${idx}`,
+                          type: "video",
+                          url: URL.createObjectURL(file),
+                          thumbnail: catForm.image,
+                          duration: "0:45",
+                          title: file.name,
+                        }));
+                        setCatForm((prev) => ({
+                          ...prev,
+                          galleryMedia: [...prev.galleryMedia, ...added],
+                        }));
+                        showToast(`Added ${added.length} category video(s)`);
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+              {catForm.galleryMedia.length > 0 && (
+                <div className="grid grid-cols-4 gap-1.5">
+                  {catForm.galleryMedia.map((m, idx) => (
+                    <div key={m.id} className="relative aspect-square overflow-hidden rounded-lg border border-[#ebd9c5]">
+                      <img src={m.thumbnail || m.url} alt="" className="h-full w-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCatForm((prev) => ({
+                            ...prev,
+                            galleryMedia: prev.galleryMedia.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-black/70 text-white"
+                      >
+                        <X className="h-2.5 w-2.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <div>
               <label className="font-bold">Description</label>
               <textarea

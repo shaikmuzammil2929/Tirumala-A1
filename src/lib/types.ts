@@ -13,6 +13,7 @@ export interface Category {
   features: string;
   image: string;
   bannerImage?: string;
+  galleryMedia?: MediaAsset[];
   iconName: string;
   subcategories: string[];
   photoCount: number;
@@ -54,6 +55,7 @@ export interface CatalogItem {
   reviewCount: number;
   description: string;
   images: string[];
+  bannerImage?: string;
   media: MediaAsset[];
   includes: { icon: string; label: string }[];
   includedServiceKeys?: string[];
